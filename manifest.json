@@ -12,13 +12,8 @@
   "lang": "ar",
   "icons": [
     {
-      "src": "/MEDU-NETJER/LargeTile.scale-100.png",
-      "sizes": "310x310",
-      "type": "image/png"
-    },
-    {
-      "src": "/MEDU-NETJER/SmallTile.scale-100.png",
-      "sizes": "71x71",
+      "src": "/MEDU-NETJER/icon-192.png",
+      "sizes": "192x192",
       "type": "image/png"
     }
   ]
