@@ -2,1278 +2,2472 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الامتحان الشامل التفاعلي — مادة الفنون الصغرى (220 سؤالاً)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            slateBg: '#090d16',
-            slateCard: '#111827',
-            slateCardAlt: '#172033',
-            goldMain: '#f59e0b',
-            goldLight: '#fbbf24',
-            goldDark: '#b45309',
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>مِـدُو نِـتْـجِـر | المرجع والمحلل الهيروغليفي الأكاديمي</title>
+    <!-- خطوط جوجل للعربية والهيروغليفية القياسية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =================================================================
+           1. الهوية البصرية المتحفية (Lapis Lazuli & Museum Gold Theme)
+           ================================================================= */
+        :root {
+            --bg-navy: #0a1324;
+            --bg-surface: #111e38;
+            --bg-card: #162544;
+            --bg-card-hover: #1d3159;
+            --gold-main: #d4af37;
+            --gold-bright: #f5d061;
+            --gold-soft: rgba(212, 175, 55, 0.22);
+            --turquoise: #2dd4bf;
+            --turquoise-soft: rgba(45, 212, 191, 0.14);
+            --crimson: #f87171;
+            --text-papyrus: #f5efe0;
+            --text-muted: #94a3b8;
+            --border-gold: 1px solid rgba(212, 175, 55, 0.35);
+            --shadow-deep: 0 12px 32px rgba(0, 0, 0, 0.55);
+            --radius-lg: 18px;
+            --radius-md: 12px;
         }
-      }
-    };
-  </script>
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      background-color: #090d16;
-      color: #f8fafc;
-      font-family: 'Cairo', 'Inter', sans-serif;
-      overflow-x: hidden;
-    }
-    .glass-header {
-      background: linear-gradient(180deg, rgba(17, 24, 39, 0.96) 0%, rgba(9, 13, 22, 0.96) 100%);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(245, 158, 11, 0.35);
-    }
-    .option-card {
-      transition: all 0.18s ease;
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      background-color: #0b1120;
-    }
-    .option-card:hover {
-      border-color: rgba(245, 158, 11, 0.65);
-      background-color: #131c31;
-    }
-    .option-card.selected {
-      border-color: #38bdf8;
-      background-color: rgba(56, 189, 248, 0.12);
-    }
-    .option-card.correct {
-      border-color: #10b981;
-      background-color: rgba(16, 185, 129, 0.16);
-      color: #d1fae5;
-    }
-    .option-card.wrong {
-      border-color: #ef4444;
-      background-color: rgba(239, 68, 68, 0.16);
-      color: #fee2e2;
-    }
-    .tab-btn.active {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      color: #090d16;
-      border-color: #fbbf24;
-      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
-    }
-    .fade-in {
-      animation: fadeIn 0.25s ease-in-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Sans Arabic', 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-navy);
+            background-image: 
+                radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 88% 90%, rgba(45, 212, 191, 0.07) 0%, transparent 45%);
+            color: var(--text-papyrus);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        .hiero {
+            font-family: 'Noto Sans Egyptian Hieroglyphs', 'Segoe UI Historic', sans-serif;
+            font-weight: normal;
+            line-height: 1.35;
+        }
+
+        .translit {
+            font-family: 'Times New Roman', Georgia, serif;
+            font-style: italic;
+            letter-spacing: 0.4px;
+            direction: ltr;
+            display: inline-block;
+        }
+
+        /* =================================================================
+           2. الترويسة وشريط التنقل العلوي
+           ================================================================= */
+        header {
+            background: linear-gradient(180deg, rgba(17, 30, 56, 0.98) 0%, rgba(10, 19, 36, 0.96) 100%);
+            border-bottom: 2px solid var(--gold-main);
+            padding: 12px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.65);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cartouche-emblem {
+            border: 2px solid var(--gold-bright);
+            border-radius: 22px;
+            padding: 4px 14px;
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--gold-bright);
+            font-size: 1.5rem;
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+        }
+
+        .brand-text h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+        }
+
+        .brand-text p {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+
+        .main-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            background: var(--bg-navy);
+            padding: 5px;
+            border-radius: 14px;
+            border: var(--border-gold);
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, var(--gold-main), #b38718);
+            color: #0a1324;
+            box-shadow: 0 2px 12px rgba(212, 175, 55, 0.4);
+        }
+
+        .nav-btn:hover:not(.active) {
+            color: var(--text-papyrus);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        /* =================================================================
+           3. تخطيط المحتوى الرئيسي والأقسام
+           ================================================================= */
+        main {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 16px 48px;
+            flex: 1;
+        }
+
+        .tab-panel {
+            display: none;
+            animation: panelFade 0.25s ease;
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        @keyframes panelFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow-deep);
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* الأزرار والمدخلات العامة */
+        .btn {
+            background: var(--bg-surface);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            color: var(--text-papyrus);
+            padding: 7px 13px;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            border-color: var(--gold-bright);
+            background: var(--bg-card-hover);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-main), #b88a1c);
+            color: #0a1324;
+            border: none;
+            font-weight: 800;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-teal {
+            background: rgba(45, 212, 191, 0.16);
+            border-color: var(--turquoise);
+            color: var(--turquoise);
+        }
+
+        .input-field {
+            background: var(--bg-navy);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            border-radius: var(--radius-md);
+            padding: 10px 14px;
+            color: var(--text-papyrus);
+            font-size: 0.95rem;
+            outline: none;
+            width: 100%;
+        }
+
+        .input-field:focus {
+            border-color: var(--gold-bright);
+        }
+
+        /* =================================================================
+           4. القسم الأول: المحلل والمترجم الذكي + لوحة جاردنر
+           ================================================================= */
+        .formulas-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .formula-pill {
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            color: var(--text-papyrus);
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .formula-pill:hover {
+            background: var(--gold-main);
+            color: #0a1324;
+            font-weight: 700;
+        }
+
+        .analyzer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 880px) {
+            .analyzer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        #hiero-textarea {
+            width: 100%;
+            min-height: 115px;
+            background: var(--bg-navy);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            font-size: 2.1rem;
+            color: var(--gold-bright);
+            letter-spacing: 3px;
+            resize: vertical;
+            outline: none;
+        }
+
+        .direction-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--turquoise-soft);
+            border: 1px solid rgba(45, 212, 191, 0.4);
+            color: var(--turquoise);
+            padding: 5px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* بطاقات التحليل الصرفي للكلمات */
+        .word-analysis-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 440px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        .word-card {
+            background: var(--bg-navy);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .word-card-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .word-hiero-main {
+            font-size: 2.1rem;
+            color: var(--gold-bright);
+            letter-spacing: 3px;
+        }
+
+        .grammar-tag {
+            background: rgba(212, 175, 55, 0.16);
+            color: var(--gold-bright);
+            padding: 3px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .word-meaning-row {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .word-phonetic-row {
+            font-size: 0.85rem;
+            color: var(--turquoise);
+            margin-bottom: 10px;
+        }
+
+        .signs-decomposition {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .decomp-chip {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 6px 10px;
+            text-align: center;
+            min-width: 82px;
+        }
+
+        .decomp-chip .g-sym {
+            font-size: 1.65rem;
+            color: var(--gold-bright);
+            display: block;
+        }
+
+        .decomp-chip .g-cod {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--turquoise);
+            display: block;
+        }
+
+        .decomp-chip .g-typ {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        /* لوحة جاردنر */
+        .gardiner-tabs-row {
+            display: flex;
+            overflow-x: auto;
+            gap: 6px;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-main) var(--bg-navy);
+        }
+
+        .g-cat-btn {
+            background: var(--bg-surface);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: var(--text-papyrus);
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .g-cat-btn.active {
+            background: var(--gold-main);
+            color: #0a1324;
+            border-color: var(--gold-bright);
+        }
+
+        .g-cat-btn.special-tab {
+            border-color: rgba(45, 212, 191, 0.45);
+            color: var(--turquoise);
+        }
+
+        .g-cat-btn.special-tab.active {
+            background: var(--turquoise);
+            color: #0a1324;
+        }
+
+        .sign-inspector {
+            background: rgba(10, 19, 36, 0.85);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .gardiner-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+            gap: 8px;
+            max-height: 340px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .g-key {
+            background: var(--bg-surface);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: 12px;
+            padding: 8px 4px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.16s;
+        }
+
+        .g-key:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        .g-key .sym {
+            font-size: 2rem;
+            color: #fff;
+            display: block;
+        }
+
+        .g-key .cod {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--gold-bright);
+            display: block;
+        }
+
+        .g-key .dsc {
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            padding: 0 4px;
+        }
+
+        /* =================================================================
+           5. القسم الثاني: القاموس الأكاديمي والمفردات الشخصية
+           ================================================================= */
+        .dict-toolbar {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr auto auto;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 820px) {
+            .dict-toolbar {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .custom-entry-form {
+            background: var(--bg-navy);
+            border: 1px dashed var(--gold-main);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            display: none;
+        }
+
+        .custom-entry-form.open {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .dict-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 12px;
+        }
+
+        .lex-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.24);
+            border-radius: 14px;
+            padding: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .lex-card:hover {
+            border-color: var(--gold-bright);
+            background: var(--bg-card-hover);
+            transform: translateY(-2px);
+        }
+
+        /* =================================================================
+           6. القسم الثالث: معمل معالجة صور النقوش (Epigraphic Image Lab)
+           ================================================================= */
+        .epigraphy-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 18px;
+        }
+
+        @media (max-width: 900px) {
+            .epigraphy-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .canvas-stage {
+            position: relative;
+            background: #060b14;
+            border: 2px solid var(--gold-main);
+            border-radius: 16px;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            cursor: crosshair;
+        }
+
+        #epigraphy-canvas {
+            max-width: 100%;
+            max-height: 460px;
+            display: block;
+        }
+
+        video#epigraphy-video {
+            width: 100%;
+            max-height: 420px;
+            display: none;
+        }
+
+        .filters-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: var(--bg-navy);
+            padding: 12px;
+            border-radius: 12px;
+            margin-top: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .slider-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .slider-group input[type="range"] {
+            accent-color: var(--gold-main);
+        }
+
+        .pins-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .pin-row {
+            background: var(--bg-navy);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 10px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* =================================================================
+           7. القسم الرابع: وضع الاختبار والتدريب التفاعلي (Quiz Mode)
+           ================================================================= */
+        .quiz-container {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .quiz-stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-navy);
+            padding: 12px 16px;
+            border-radius: 14px;
+            border: var(--border-gold);
+            margin-bottom: 16px;
+        }
+
+        .quiz-question-box {
+            text-align: center;
+            padding: 24px 16px;
+            background: var(--bg-navy);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            margin-bottom: 16px;
+        }
+
+        .quiz-prompt-glyph {
+            font-size: 4rem;
+            color: var(--gold-bright);
+            margin: 10px 0;
+        }
+
+        .quiz-options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .quiz-opt-btn {
+            background: var(--bg-surface);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: var(--text-papyrus);
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .quiz-opt-btn:hover:not(:disabled) {
+            border-color: var(--gold-bright);
+            background: var(--bg-card-hover);
+        }
+
+        .quiz-opt-btn.correct {
+            background: rgba(16, 185, 129, 0.25);
+            border-color: #10b981;
+            color: #6ee7b7;
+        }
+
+        .quiz-opt-btn.wrong {
+            background: rgba(239, 68, 68, 0.25);
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        /* إشعار منبثق */
+        #toast-msg {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(90px);
+            background: var(--gold-bright);
+            color: #0a1324;
+            font-weight: 800;
+            padding: 10px 24px;
+            border-radius: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.65);
+            z-index: 999;
+            opacity: 0;
+            transition: 0.3s ease;
+        }
+
+        #toast-msg.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- الشريط العلوي الثابت -->
-  <header class="glass-header sticky top-0 z-50 px-3 sm:px-6 py-3.5 shadow-xl">
-    <div class="max-w-6xl mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-400 text-lg">𓂀</span>
-          <h1 class="text-base sm:text-xl font-extrabold text-amber-400 leading-snug">
-            الامتحان الشامل التفاعلي — مادة الفنون الصغرى (220 سؤالاً)
-          </h1>
+<header>
+    <div class="header-container">
+        <div class="brand-box">
+            <div class="cartouche-emblem hiero" title="مِـدُو نِـتْـجِـر - كلام الآلهة">𓊹𓌃𓏤</div>
+            <div class="brand-text">
+                <h1>مِـدُو نِـتْـجِـر | المحلل والمرجع الهيروغليفي</h1>
+                <p>تحليل صرفي وصوتي • تقسيمة جاردنر القياسية • قاموس +240 مدخل • معمل النقوش</p>
+            </div>
         </div>
-        <p class="text-xs sm:text-sm text-slate-400 mt-0.5 mr-10">
-          التمائم • الأوشابتي • الأختام المصرية القديمة • الحلي • الأواني الكانوبية
-        </p>
-      </div>
 
-      <!-- مؤشرات الوقت والتقدم والنتيجة -->
-      <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
-        <div id="timerBadge" class="px-3 py-1.5 rounded-xl bg-sky-500/10 border border-sky-400/35 text-sky-300">
-          ⏱️ الوقت: 00:00
-        </div>
-        <div id="answeredBadge" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-slate-200">
-          📝 المُجاب: 0 / 200
-        </div>
-        <div id="scoreBadge" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-400 text-amber-300">
-          🏆 النتيجة: 0 / 200 (0%)
-        </div>
-      </div>
+        <nav class="main-nav">
+            <button class="nav-btn active" data-tab="tab-analyzer">𓏞 المحلل ولوحة جاردنر</button>
+            <button class="nav-btn" data-tab="tab-dictionary">📚 القاموس (+240 كلمة)</button>
+            <button class="nav-btn" data-tab="tab-epigraphy">🏛️ معمل صور النقوش</button>
+            <button class="nav-btn" data-tab="tab-quiz">🎯 اختبر معلوماتك</button>
+        </nav>
     </div>
-  </header>
+</header>
 
-  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-6">
-
-    <!-- بانر النتيجة بعد التصحيح -->
-    <section id="resultBanner" class="hidden mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slateCard to-slate-900 border-2 border-emerald-500/60 shadow-2xl text-center fade-in">
-      <div class="text-3xl mb-2">🏺✨</div>
-      <h2 class="text-lg sm:text-2xl font-extrabold text-amber-400 mb-2">نتيجة التصحيح التلقائي للأسئلة الموضوعية</h2>
-      <p id="resultSummaryText" class="text-base sm:text-lg font-bold text-slate-100 mb-2"></p>
-      <p id="resultFeedbackText" class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto"></p>
-    </section>
-
-    <!-- تبويبات الأقسام الثلاثة -->
-    <nav class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5" aria-label="أقسام الامتحان">
-      <button id="tab-mcq" type="button" onclick="switchTab('mcq')" class="tab-btn active p-3.5 rounded-xl bg-slateCard border border-slate-700 font-bold text-sm sm:text-base text-center cursor-pointer transition">
-        1️⃣ الاختيار من متعدد (100 سؤال)
-      </button>
-      <button id="tab-tf" type="button" onclick="switchTab('tf')" class="tab-btn p-3.5 rounded-xl bg-slateCard border border-slate-700 font-bold text-sm sm:text-base text-center cursor-pointer transition">
-        2️⃣ الصواب والخطأ (100 سؤال)
-      </button>
-      <button id="tab-essay" type="button" onclick="switchTab('essay')" class="tab-btn p-3.5 rounded-xl bg-slateCard border border-slate-700 font-bold text-sm sm:text-base text-center cursor-pointer transition">
-        3️⃣ الأسئلة المقالية (20 سؤال)
-      </button>
-    </nav>
-
-    <!-- شريط التحكم والبحث -->
-    <section class="p-4 rounded-2xl bg-slateCard border border-slate-800 mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 shadow-lg">
-      <div class="flex flex-wrap items-center gap-2">
-        <button type="button" onclick="gradeObjectiveExam()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm cursor-pointer transition shadow">
-          ✅ تصحيح الامتحان وعرض النتيجة
-        </button>
-        <button type="button" onclick="toggleAllExplanations()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/50 text-amber-300 font-bold text-xs sm:text-sm cursor-pointer transition">
-          💡 إظهار / إخفاء الشرح والنماذج
-        </button>
-        <button type="button" onclick="resetExam()" class="px-4 py-2.5 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 border border-rose-500/50 text-rose-300 font-bold text-xs sm:text-sm cursor-pointer transition">
-          🔄 إعادة المحاولة
-        </button>
-      </div>
-
-      <div class="relative w-full md:w-72">
-        <input
-          id="searchInput"
-          type="text"
-          oninput="filterQuestions()"
-          placeholder="🔍 ابحث عن كلمة أو مصطلح أو ملك..."
-          class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-slate-100 placeholder-slate-500"
-        />
-      </div>
-    </section>
-
-    <!-- محتوى التبويبات -->
-    <section id="panel-mcq" class="space-y-4 fade-in"></section>
-    <section id="panel-tf" class="hidden space-y-4 fade-in"></section>
-    <section id="panel-essay" class="hidden space-y-4 fade-in"></section>
-
-  </main>
-
-  <!-- صندوق تنبيه داخلي بديل لـ alert/confirm -->
-  <div id="toastBox" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900 border border-amber-400 text-amber-200 text-sm font-bold shadow-2xl">
-  </div>
-
-  <footer class="border-t border-slate-800/90 py-5 px-4 text-center text-xs sm:text-sm text-slate-400 mt-10">
-    الامتحان الشامل التفاعلي لمادة الفنون الصغرى — يغطي التمائم، الأوشابتي، الأختام المصرية القديمة، الحلي، والأواني الكانوبية.
-  </footer>
-
-  <script>
-    // =========================================================================
-    // بيانات الامتحان الكاملة: 100 اختياري + 100 صح وخطأ + 20 مقالي
-    // =========================================================================
-
-    const MCQ_QUESTIONS = [
-      // 1-20: التمائم
-      {
-        q: "اشتقت كلمة «تميمة» في اللغة المصرية القديمة من الفعل الذي يعني نطق الكلام السحري الخفي وهو:",
-        opts: ["يتمتم", "يختم", "يوشب", "يسخ"],
-        ans: 0,
-        exp: "اشتقت كلمة تميمة من الفعل المصري القديم «يتمتم» (ينطق بالكلام السحري الخفي)، ويقابله بالعربية يرقي ويعوذ، وباللاتينية Amuletus."
-      },
-      {
-        q: "الكلمة اللاتينية المقابلة لمصطلح التميمة كما وردت في محاضرة التمائم هي:",
-        opts: ["Ushabti", "Amuletus", "Canopus", "Wesekh"],
-        ans: 1,
-        exp: "وردت الكلمة اللاتينية Amuletus في تعريف التميمة واشتقاقاتها."
-      },
-      {
-        q: "بدأ ظهور التمائم في القبور المصرية القديمة منذ:",
-        opts: ["عصور ما قبل الأسرات", "الدولة الحديثة", "العصر المتأخر", "العصر البطلمي"],
-        ans: 0,
-        exp: "وُجدت التمائم منذ عصور ما قبل الأسرات / ما قبل التاريخ واستُخدمت للأحياء والمتوفين."
-      },
-      {
-        q: "المصطلح المصري القديم للتميمة الذي يعني «حماية الأعضاء» هو:",
-        opts: ["وجاو", "مكت حعو", "سا", "نهت"],
-        ans: 1,
-        exp: "مكت حعو = حماية الأعضاء، وجاو = الشفاء، سا = الحراسة، نهت = الحرز أو الوقاية."
-      },
-      {
-        q: "المصطلح المصري القديم للتميمة الذي يعني «الشفاء» هو:",
-        opts: ["نهت", "سا", "وجاو", "مكت حعو"],
-        ans: 2,
-        exp: "وجاو تعني الشفاء."
-      },
-      {
-        q: "المصطلح المصري القديم للتميمة الذي يعني «الحراسة» هو:",
-        opts: ["سا", "وجاو", "نهت", "حج"],
-        ans: 0,
-        exp: "سا تعني الحراسة."
-      },
-      {
-        q: "المصطلح المصري القديم للتميمة الذي يعني «الحرز أو الوقاية» هو:",
-        opts: ["دشرت", "نهت", "وجاو", "أوسخ"],
-        ans: 1,
-        exp: "نهت تعني الحرز أو الوقاية."
-      },
-      {
-        q: "تؤكد بردية ديموطيقية نشرها العالم «..........» أن لمادة صناعة التميمة أثرًا خفيًا في قوتها السحرية:",
-        opts: ["شبيجلبرج", "كارتر", "شامبليون", "مارييت"],
-        ans: 0,
-        exp: "نشر العالم «شبيجلبرج» بردية ديموطيقية تؤكد أثر خامة التميمة في قوتها السحرية."
-      },
-      {
-        q: "التأثير الذي يقوم على كون التميمة بديلًا رمزيًا لعضو مفقود في جسد المومياء يُسمى التأثير:",
-        opts: ["البديلي", "النفسي", "البيئي", "الإداري"],
-        ans: 0,
-        exp: "التأثير البديل أو التعويضي يجعل التميمة تحل محل عضو مفقود في المومياء."
-      },
-      {
-        q: "من أشهر التمائم المرتبطة بالتأثير النفسي والوقاية من «العين الشريرة»:",
-        opts: ["عين أوجات", "عمود الجد", "صولجان الواس", "عقدة التيت"],
-        ans: 0,
-        exp: "عين أوجات ارتبطت بالحماية من العين الشريرة، وإصابتها بسهم ترمز إلى تدمير الشر."
-      },
-      {
-        q: "من أمثلة التأثير العضوي للتميمة في المحاضرة ارتداء الفتاة سوارًا على شكل ثعبان لـ:",
-        opts: ["منحها القوة ووقايتها من لدغ الأفاعي", "دخول محكمة أوزير", "تزيين الباروكة", "إدارة العمال في حقل إيارو"],
-        ans: 0,
-        exp: "كان السوار الثعباني يمنح القوة ويقي من لدغ الأفاعي."
-      },
-      {
-        q: "ترمز مناقير الطيور الجارحة في التمائم إلى:",
-        opts: ["القوة والبصر النافذ والانقضاض على الشر", "الوداعة والزراعة", "الكتابة والحساب", "فيضان النيل"],
-        ans: 0,
-        exp: "مناقير الطيور الجارحة رمز للقوة والبصر النافذ والانقضاض على الشر."
-      },
-      {
-        q: "عُثر على تمائم من أسنان الطيور كانت تُلفّ على الأقدام أو تُوضع داخل:",
-        opts: ["أصداف أو نواة ثمرة أو فاكهة", "أوانٍ كانوبية", "توابيت خشبية", "أختام أسطوانية"],
-        ans: 0,
-        exp: "وُضعت داخل أصداف أو نواة ثمرة أو فاكهة لزيادة قوتها الحامية والتجددية."
-      },
-      {
-        q: "تميمة الكبش في التمائم الحيوانية تجسد الإله:",
-        opts: ["خنوم", "ست", "أنوبيس", "حابي"],
-        ans: 0,
-        exp: "الكبش يجسد الإله خنوم خالق البشر على عجلة الفخار."
-      },
-      {
-        q: "تميمة القطة تمثل تجليًا للإلهة:",
-        opts: ["باستت", "سرقت", "نيت", "نفتيس"],
-        ans: 0,
-        exp: "القطة تمثل تجليًا للإلهة باستت ربة الحماية والأنوثة والوداعة."
-      },
-      {
-        q: "تميمة البقرة التي يتدلى منها أداة موسيقية صغيرة تشبه الصلاصل ترمز للإلهة:",
-        opts: ["حتحور", "واجيت", "نخبت", "ماعت"],
-        ans: 0,
-        exp: "البقرة ذات الأداة الشبيهة بالصلاصل ترمز إلى الإلهة حتحور."
-      },
-      {
-        q: "ارتبطت تمائم الضفادع بالمعبودة «..........» ربة الحياة والبعث والتجدد:",
-        opts: ["حقات", "باستت", "نفتيس", "واجيت"],
-        ans: 0,
-        exp: "ارتبطت الضفادع بالمعبودة «حقات» وعُثر عليها بكثرة خاصة في أبيدوس."
-      },
-      {
-        q: "ارتبطت تميمة العقرب بالمعبودة «..........» حارسة المسافرين والنساء أثناء الولادة:",
-        opts: ["سلكت", "حقات", "باستت", "نخبت"],
-        ans: 0,
-        exp: "ارتبط العقرب بالمعبودة «سلكت» الحارسة للمسافرين والنساء أثناء الولادة."
-      },
-      {
-        q: "مُنحت تميمة «..........» كجائزة ومكافأة شرفية للمحاربين تقديرًا لشجاعتهم وثباتهم:",
-        opts: ["الذبابة", "الجرادة", "الضفدعة", "العنخ"],
-        ans: 0,
-        exp: "الذبابة رمز للشجاعة والمثابرة وعدم الاستسلام، ومُنحت كمكافأة شرفية للمحاربين."
-      },
-      {
-        q: "ورد في كتاب الموتى عدد «..........» تعاويذ لحماية القلب تُكتب عادة على ظهر التميمة:",
-        opts: ["أربع تعاويذ", "تعاويذتان", "ست تعاويذ", "ثماني تعاويذ"],
-        ans: 0,
-        exp: "ورد في كتاب الموتى أربع تعاويذ لحماية القلب تُكتب عادة على ظهر التميمة."
-      },
-
-      // 21-38: التمائم والأوشابتي
-      {
-        q: "التاج الأبيض الذي يرمز لمصر العليا ويرتبط بالإلهة نخبت يُعرف بالمصرية القديمة باسم:",
-        opts: ["حج", "دِشرت", "خِبرِش", "وسخت"],
-        ans: 0,
-        exp: "التاج الأبيض «حج» يرمز لمصر العليا ويرتبط بالإلهة نخبت."
-      },
-      {
-        q: "التاج الأحمر الذي يرمز لمصر السفلى ويرتبط بالإلهة واجيت يُعرف باسم:",
-        opts: ["دِشرت", "حج", "خِبرِش", "شوابتي"],
-        ans: 0,
-        exp: "التاج الأحمر «دِشرت» يرمز لمصر السفلى ويرتبط بالإلهة واجيت."
-      },
-      {
-        q: "ظهر التاج الأزرق «خِبرِش» للمرة الأولى في الفترة الانتقالية الثانية في عهد الملك:",
-        opts: ["كامس", "نعرمر", "سنوسرت الثاني", "أوزيريس"],
-        ans: 0,
-        exp: "ظهر التاج الأزرق «خِبرِش» في الفترة الانتقالية الثانية في عهد الملك كامس خلال حملاته ضد الهكسوس."
-      },
-      {
-        q: "التسمية الأقدم لتماثيل الأوشابتي في عصر الدولة الوسطى هي:",
-        opts: ["شوابتي", "أوشابتي", "أوسخ", "مكت حعو"],
-        ans: 0,
-        exp: "شوابتي (Shabti) هو المصطلح الأقدم في الدولة الوسطى، ويرجحه البعض لخشب الشواب."
-      },
-      {
-        q: "اشتقت كلمة «وشبتي» من الفعل المصري القديم «وشب» بمعنى:",
-        opts: ["يُجيب أو المجيب", "يحفظ أو يغلق", "يتسع", "يتمتم"],
-        ans: 0,
-        exp: "الفعل المصري القديم وشب يعني يُجيب أو المجيب."
-      },
-      {
-        q: "تضمن تماثيل الأوشابتي للمتوفى الراحة الأبدية دون الإخلال بنظام:",
-        opts: ["الماعت", "الدشرت", "الكانوب", "الوسخت"],
-        ans: 0,
-        exp: "تضمن الراحة الأبدية دون الإخلال بنظام «الماعت» (العدالة الكونية)."
-      },
-      {
-        q: "اسم الجنة في الفكر المصري القديم حيث يعمل المتوفى في الزراعة وشق الترع هو:",
-        opts: ["حقل إيارو", "أفاريس", "اللاهون", "تانيس"],
-        ans: 0,
-        exp: "حقل إيارو هو الجنة التي اعتقد المصري أنها تتطلب الزراعة والعمل."
-      },
-      {
-        q: "عند مناداة اسم المتوفى للعمل في العالم الآخر، ينتصب تمثال الأوشابتي ويقول:",
-        opts: ["ها أنا ذا.. أنا فاعل ذلك", "أنا ابنك الحبيب حورس", "لقد أعدت لك رأسك", "أنا مطهر أخيك"],
-        ans: 0,
-        exp: "ينتصب التمثال سحريًا ويقول: «ها أنا ذا.. أنا فاعل ذلك»."
-      },
-      {
-        q: "الفصل الذي يُنقش على تمثال الأوشابتي لتفعيله سحريًا هو:",
-        opts: ["الفصل السادس من كتاب الموتى", "الفصل 151ب من كتاب الموتى", "الفصل العشرون", "الفصل المائة"],
-        ans: 0,
-        exp: "الفصل السادس من كتاب الموتى هو النص السحري الخاص بتفعيل الأوشابتي."
-      },
-      {
-        q: "في العصور المتأخرة، أصبح العدد المثالي الكامل لتماثيل الأوشابتي في المقبرة:",
-        opts: ["401 تمثال (365 عاملاً + 36 رئيساً)", "365 تمثالًا فقط", "100 تمثال", "40 تمثالاً"],
-        ans: 0,
-        exp: "365 عاملاً لأيام السنة + 36 رئيساً بواقع رئيس لكل 10 عمال = 401 تمثال."
-      },
-      {
-        q: "خُصص في تنظيم الأوشابتي بالعصر المتأخر رئيس عمال لكل:",
-        opts: ["10 عمال", "5 عمال", "15 عاملاً", "25 عاملاً"],
-        ans: 0,
-        exp: "36 رئيساً لـ 365 عاملاً، أي رئيس لكل 10 عمال تقريباً."
-      },
-      {
-        q: "ميّز الفنان المشرفين الـ 36 في تماثيل الأوشابتي بـ:",
-        opts: ["ارتداء النقبة وإمساك سوط بدلاً من الفأس", "ارتداء التاج الأحمر", "حمل قرص الشمس", "الوقوف على رأس كبش"],
-        ans: 0,
-        exp: "يرتدون النقبة ويمسكون بالسوط لإدارة العمال بدلاً من الفأس."
-      },
-      {
-        q: "من أبرز السمات الفنية الصاوية لتماثيل الأوشابتي في الأسرات (26-30):",
-        opts: ["عمود الظهر (Back Pillar) والقاعدة المربعة", "الأغطية المستوية", "الخطوط الحلزونية", "النهاية على شكل رأس صقر"],
-        ans: 0,
-        exp: "السمات الصاوية تشمل عمود الظهر والقاعدة المربعة وجودة الفيانس التركواز."
-      },
-      {
-        q: "المادة الأكثر شيوعًا وارتباطًا بتماثيل الأوشابتي خاصة باللونين الأزرق والتركواز هي:",
-        opts: ["الفيانس", "البرونز", "الشمع", "المرمر"],
-        ans: 0,
-        exp: "الفيانس (Faience) هو المادة الأكثر شيوعاً وارتباطاً بالأوشابتي."
-      },
-      {
-        q: "استُخدم «..........» كبديل اقتصادي لعامة الشعب في صناعة الأوشابتي:",
-        opts: ["الفخار", "الجرانيت", "الشيست", "البازلت"],
-        ans: 0,
-        exp: "الفخار كان بديلاً اقتصادياً لعامة الشعب، بينما استُخدمت الأحجار الصلبة للملوك والنبلاء."
-      },
-      {
-        q: "غطاء الرأس الذي يرتديه تمثال الأوشابتي في الغالب هو:",
-        opts: ["الباروكة الثلاثية (Tripartite Wig)", "التاج الأبيض حج", "إكليل الغزلان", "التاج الأحمر دشرت"],
-        ans: 0,
-        exp: "غالباً ما يرتدي التمثال الباروكة الثلاثية."
-      },
-      {
-        q: "ظهرت تماثيل الأوشابتي في الدولة الوسطى كبديل لـ:",
-        opts: ["تماثيل الخدم في الدولة القديمة", "الأواني الكانوبية", "الأختام الأسطوانية", "الصدريات الذهبية"],
-        ans: 0,
-        exp: "ظهرت في الدولة الوسطى كبديل لتماثيل الخدم التي كانت تُوضع في الدولة القديمة."
-      },
-      {
-        q: "في عصر «..........» بدأت تُوضع مجموعات كبيرة من الأوشابتي داخل صناديق خشبية مخصصة:",
-        opts: ["الدولة الحديثة", "العصر العتيق", "عصر ما قبل الأسرات", "الدولة القديمة"],
-        ans: 0,
-        exp: "في الدولة الحديثة زادت الأعداد وبدأت تُوضع في صناديق خشبية مخصصة."
-      },
-
-      // 39-55: الأختام المصرية القديمة
-      {
-        q: "تعني كلمة «ختم» في اللغة المصرية القديمة:",
-        opts: ["الحفظ أو الغلق أو الشيء المحفوظ", "الشفاء أو الحماية", "المجيب أو النائب", "الواسع أو العريض"],
-        ans: 0,
-        exp: "كلمة ختم تعني الحفظ أو الغلق أو الشيء المحفوظ."
-      },
-      {
-        q: "بدأ استعمال الأختام في مصر منذ:",
-        opts: ["العصر العتيق في الأسرتين الأولى والثانية", "عصر الدولة الوسطى", "عصر الانتقال الثالث", "عصر العمارنة"],
-        ans: 0,
-        exp: "بدأ استعمال الأختام منذ العصر العتيق في الأسرتين الأولى والثانية."
-      },
-      {
-        q: "انقسمت الأختام في مصر القديمة إلى «..........» أنواع:",
-        opts: ["ثلاثة أنواع", "نوعين فقط", "أربعة أنواع", "خمسة أنواع"],
-        ans: 0,
-        exp: "انقسمت إلى ثلاثة أنواع، أهمها الأختام الأسطوانية والأختام على شكل جعران."
-      },
-      {
-        q: "أقدم أنواع الأختام في مصر القديمة منذ الأسرة الأولى (قبل 3200 ق.م) هي:",
-        opts: ["الأختام الأسطوانية", "أختام الجعارين", "أختام الأزرار", "الأختام المربعة"],
-        ans: 0,
-        exp: "الأختام الأسطوانية هي الأقدم منذ عصر الأسرة الأولى (قبل 3200 ق.م)."
-      },
-      {
-        q: "كان طول الختم الأسطواني يتراوح ما بين:",
-        opts: ["طول 6.5 سم وقطر 2.5 سم", "طول 14.4 سم وقطر 5 سم", "طول 2.5 سم وقطر 6.5 سم", "طول 12 سم وقطر 4 سم"],
-        ans: 0,
-        exp: "كان يتراوح ما بين طول 6.5 سم وقطر 2.5 سم."
-      },
-      {
-        q: "يُفرّغ الختم الأسطواني من المنتصف ليمر به:",
-        opts: ["خيط أو أنبوب من الخشب أو المعدن للإمساك به", "سائل التحنيط", "قلم حبر", "ريشة ماعت"],
-        ans: 0,
-        exp: "يُفرّغ من المنتصف ليمر به خيط أو أنبوب خشبي أو معدني للإمساك به واستخدامه في الختم."
-      },
-      {
-        q: "صُنعت الأختام الأسطوانية في بداية الأمر من:",
-        opts: ["الطين المحروق ثم الخشب ثم الأحجار الصلدة", "الذهب والفضة فقط", "الفيانس التركواز", "الزجاج الملون"],
-        ans: 0,
-        exp: "بدأت بالطين المحروق ثم الخشب ثم الأحجار الصلدة ثم كافة الأحجار والمعادن."
-      },
-      {
-        q: "من المواد التي صُنعت منها الأختام الأسطوانية كما ورد في المحاضرة:",
-        opts: ["اللازورد والمرمر والعقيق الأحمر والبلور والهيماتيت والعاج", "الكالسيت والفخار فقط", "البرونز والرصاص فقط", "الخشب والطين فقط"],
-        ans: 0,
-        exp: "ذُكرت مواد مثل الخشب والعاج والمعادن (الذهب والفضة) واللازورد والمرمر والعقيق الأحمر والحجر البلوري والهيماتيت والمرمر الوردي."
-      },
-      {
-        q: "ظهرت الأختام التي على شكل جعارين في:",
-        opts: ["النصف الثاني من الدولة الحديثة", "الأسرة الأولى", "الدولة القديمة", "العصر الحجري الحديث"],
-        ans: 0,
-        exp: "ظهرت الأختام التي على شكل جعارين في النصف الثاني من الدولة الحديثة."
-      },
-      {
-        q: "شاع استخدام الجعارين كأختام في:",
-        opts: ["عصر الانتقال الثالث والعصر المتأخر", "عصور ما قبل الأسرات", "الأسرتين الأولى والثانية", "الدولة القديمة"],
-        ans: 0,
-        exp: "شاع استخدام الجعارين كأختام في عصر الانتقال الثالث والعصر المتأخر."
-      },
-      {
-        q: "من أسباب استخدام الأختام على شكل جعارين صلتها بعقيدة الإله «..........» وكون الجعران رمزًا للقلب:",
-        opts: ["رع", "أوزيريس", "ست", "بتاح"],
-        ans: 0,
-        exp: "لها علاقة بعقيدة الإله رع وكون الجعران رمزاً للقلب، كما استُخدمت كزينة حول الرقبة كعقد أو تميمة."
-      },
-      {
-        q: "أقدم أنواع المناظر على الأختام منذ عصر ما قبل الأسرات ثم تلاشت هي:",
-        opts: ["الأشكال الآدمية والحيوانية", "الأشكال الهندسية", "النصوص الملكية", "مناظر الميزان"],
-        ans: 0,
-        exp: "الأشكال الآدمية والحيوانية هي الأقدم منذ عصر ما قبل الأسرات ثم بدأت في التلاشي."
-      },
-      {
-        q: "يرجع علماء الآثار أغلب المناظر الآدمية والحيوانية على الأختام إلى مناطق:",
-        opts: ["الدلتا وشمال شرق مصر", "النوبة العليا", "الفيوم واللاهون", "كوم أمبو"],
-        ans: 0,
-        exp: "يرجعها علماء الآثار غالباً إلى مناطق الدلتا وشمال شرق مصر."
-      },
-      {
-        q: "كانت الأختام التي تحمل أسماء تُكتب في صفوف أفقية مع مخصص لـ:",
-        opts: ["الرجل الواقف ويرتدي شعر مستعار", "طائر الصقر", "زهرة اللوتس", "عمود الجد"],
-        ans: 0,
-        exp: "تُكتب في صفوف أفقية مع مخصص للرجل الواقف ويرتدي شعر مستعار."
-      },
-      {
-        q: "أقدم ختم يحمل اسم شخص هو الأختام التي عُثر عليها للملك «..........» مؤسس الأسرة الأولى:",
-        opts: ["نعرمر", "كامس", "سنوسرت الثاني", "تحتمس الثالث"],
-        ans: 0,
-        exp: "أقدم ختم يحمل اسم شخص للملك نعرمر مؤسس الأسرة الأولى، وختم آخر للملك جسر (الأسرة الثالثة)."
-      },
-      {
-        q: "في عصر الدولة الوسطى والحديثة، كان اسم صاحب الختم يُكتب مصحوبًا بـ:",
-        opts: ["اسم الملك الذي عاش في عهده", "اسم الإله حابي فقط", "رقم الفصل من كتاب الموتى", "اسم الميناء الإغريقي"],
-        ans: 0,
-        exp: "في الدولة الوسطى والحديثة كان اسم صاحب الختم يُكتب مصحوباً باسم الملك الذي عاش في عهده."
-      },
-      {
-        q: "ظهرت نقوش «الأشكال الهندسية» (خطوط متعرجة أو متقاطعة أو حلزونية) على الأختام في عصر:",
-        opts: ["الدولة الوسطى", "ما قبل الأسرات", "الأسرة الأولى", "العصر العتيق"],
-        ans: 0,
-        exp: "ظهرت في عصر الدولة الوسطى واستمرت لتمييز ختم كل شخص ومنع الاختلاط."
-      },
-
-      // 56-77: الحلي
-      {
-        q: "عُثر على أقدم نماذج الحلي في مقابر العصر الحجري الحديث في الفيوم وفي:",
-        opts: ["مرمدة بني سلامة", "أبوقير", "كوم أمبو", "اللاهون"],
-        ans: 0,
-        exp: "عُثر على خرزات وأساور وخواتم ودلايات بسيطة في مقابر العصر الحجري الحديث في الفيوم وفي مرمدة بني سلامة."
-      },
-      {
-        q: "كانت حلي العالم الآخر تُصنع من مواد غير ثمينة نسبيًا مثل:",
-        opts: ["الخشب المذهب والجص المذهب والحجر والقيشاني والعظم والعاج والطين", "الذهب الخالص والماس فقط", "البرونز والحديد فقط", "المرمر الوردي فقط"],
-        ans: 0,
-        exp: "صُنعت من مواد غير ثمينة نسبياً لأنها لم تكن تناسب الحياة اليومية لثقلها وسهولة كسرها."
-      },
-      {
-        q: "للتفريق بين حلي الأحياء وحلي العالم الآخر يُستعان بالرسوم الموجودة للحلي على:",
-        opts: ["توابيت عصر الدولة الوسطى", "الأواني الكانوبية", "الأختام الأسطوانية", "تماثيل الأوشابتي"],
-        ans: 0,
-        exp: "رُسمت الحلي على توابيت الدولة الوسطى كبديل دائم أو خوفاً من سرقة الحلي الحقيقية."
-      },
-      {
-        q: "كان من عادات المصريين قص الشعر لأغراض صحية ووقائية بالنسبة لمناخ «..........» بصفة خاصة:",
-        opts: ["مصر العليا", "الدلتا", "الساحل الشمالي", "الواحات البحرية"],
-        ans: 0,
-        exp: "يرجع قص الشعر لأغراض صحية ووقائية لمناخ مصر العليا بصفة خاصة."
-      },
-      {
-        q: "الباروكة المزخرفة بحليات دائرية ذهبية كأزهار صغيرة وصفوف رأسية من الخرز الذهبي الأنبوبي تعود لإحدى زوجات الملك:",
-        opts: ["تحتمس الثالث", "نعرمر", "كامس", "أوزيريس"],
-        ans: 0,
-        exp: "تعود لإحدى الملكات الثلاث لزوجات الملك تحتمس الثالث في عصر الدولة الثامنة عشرة."
-      },
-      {
-        q: "عُثر على إكليل الأميرة «سات حتحور انت» داخل مقبرتها في المجموعة الجنائزية للملك سنوسرت الثاني في:",
-        opts: ["اللاهون", "تانيس", "أبيدوس", "مرمدة بني سلامة"],
-        ans: 0,
-        exp: "تقع المقبرة في المجموعة الجنائزية للملك سنوسرت الثاني باللاهون، والإكليل محفوظ في المتحف المصري."
-      },
-      {
-        q: "يتكون إكليل الأميرة سات حتحور انت من شريط ذهب مزين بثعبان كوبرا وعدد «..........» زهرة:",
-        opts: ["خمس عشرة زهرة", "عشر زهرات", "ثماني زهرات", "عشرين زهرة"],
-        ans: 0,
-        exp: "مزين بخمس عشرة زهرة وثعبان كوبرا ومطعم بالعقيق الأحمر واللازورد وعجينة زجاج أخضر."
-      },
-      {
-        q: "تعطي شرائط الذهب في الجزء العلوي من إكليل الأميرة سات حتحور انت شكل:",
-        opts: ["الريشتين العاليتين المميزتين لغطاء رؤوس الملوك والمعبودات", "رأس كبش", "جعران مجنح", "مركب الشمس"],
-        ans: 0,
-        exp: "تعطي شرائط الذهب العلوية شكل الريشتين العاليتين، مع قطع متحركة على جانبي الوجه والرقبة."
-      },
-      {
-        q: "الإكليل الفريد من الإلكتروم بعرض 5 سم والمثبت بالورود ورؤوس الغزلان محفوظ حاليًا في:",
-        opts: ["متحف متروبوليتان بنيويورك", "المتحف المصري بالتحرير", "المتحف اليوناني الروماني", "متحف النوبة"],
-        ans: 0,
-        exp: "موجود بمتحف متروبوليتان بنيويورك، ويرتبط بإلهام أو استيراد آسيوي والهكسوس في أفاريس (حت وعرت / أواريس) وملوك الأسرة 15."
-      },
-      {
-        q: "أخذت القلائد في عصر الدولة الوسطى الطابع «..........» إلى حد ما:",
-        opts: ["النوبي", "الإغريقي", "البيزنطي", "الفارسي"],
-        ans: 0,
-        exp: "أخذت القلائد في الدولة الوسطى الطابع النوبي إلى حد ما وحملت اسم صاحبها أو المعبود أو الملك."
-      },
-      {
-        q: "من أشهر القلائد في عصر الدولة الحديثة قلادة توت عنخ آمون التي أخذت شكل:",
-        opts: ["جعران مجنح محاط بحيتين للكوبرا ويتدلى منها نبات اللوتس", "رأس كبش بقرون ملتوية", "عمود جد وصقر", "إكليل غزلان"],
-        ans: 0,
-        exp: "قلادة توت عنخ آمون أخذت شكل جعران مجنح محاط بحيتين للكوبرا ويتدلى منها نبات اللوتس."
-      },
-      {
-        q: "في القلائد الجنائزية، يتلو الكاهن التعويذة ليطلب من الإلهة «..........» حماية المتوفى منذ يوم دفنه:",
-        opts: ["إيزيس", "سرقت", "نخبت", "واجيت"],
-        ans: 0,
-        exp: "يطلب الكاهن من إيزيس حماية المتوفى منذ يوم دفنه."
-      },
-      {
-        q: "ظهرت أنواع أخرى من القلائد في مقابر «..........» لملوك الأسرتين 21 و22:",
-        opts: ["تانيس", "اللاهون", "مرمدة", "كوم أمبو"],
-        ans: 0,
-        exp: "ظهرت أنواع أخرى للقلائد في مقابر تانيس لملوك الأسرتين 21 و22."
-      },
-      {
-        q: "يعني لفظ «الأوسخ» في اللغة المصرية القديمة:",
-        opts: ["الواسع", "الضيق", "الحارس", "المطهر"],
-        ans: 0,
-        exp: "يعني لفظ «الأوسخ» في اللغة المصرية «الواسع» بحكم عرضه الملحوظ."
-      },
-      {
-        q: "شبّه المصري القديم احتضان قلادة «الأوسخ» لصدر مرتديها باحتضان الإله «..........» للتاسوع أثناء الخلق:",
-        opts: ["أتوم", "ست", "حابي", "قبح سنو اف"],
-        ans: 0,
-        exp: "شبهه باحتضان الإله أتوم للتاسوع أثناء الخلق ليبعد الشر والأذى ويمنح الحياة (البعث والحياة ودفع الأذى)."
-      },
-      {
-        q: "تُعرف الصدريات في اللغة المصرية القديمة باسم:",
-        opts: ["وسخت", "حج", "شوابتي", "أفاريس"],
-        ans: 0,
-        exp: "الصدريات (وسخت) حلي تُلبس على الصدر مربعة أو مستطيلة أو مستديرة."
-      },
-      {
-        q: "سُجلت القلادة الصدرية الشهيرة في مجوهرات توت عنخ آمون بكتالوج «كارتر» برقم:",
-        opts: ["265\"5", "151ب", "365", "401"],
-        ans: 0,
-        exp: "سُجلت بكتالوج كارتر برقم 265\"5، وارتفاعها 144 سم وعرضها 1445 سم كما ورد في المحاضرة."
-      },
-      {
-        q: "في صدرية توت عنخ آمون، استُعيض عن جسم ورأس الصقر بـ:",
-        opts: ["جعران من العقيق الأبيض يرمز لخبري", "ضفدعة من الفيروز", "عمود جد من اللازورد", "رأس ثور من الذهب"],
-        ans: 0,
-        exp: "استُعيض عن جسم ورأس الصقر بجعران من العقيق الأبيض يرمز إلى «خبري» إله الشمس وقت الفجر أو الشروق."
-      },
-      {
-        q: "في صدرية توت عنخ آمون، يمسك الصقر بمخالبه بعلامتي «شين» مع رمزين نباتيين هما:",
-        opts: ["زهرة اللوتس للوجه البحري ونبات الأسل أو السعاد للوجه القبلي", "البردي للنوبة والزيتون لسيناء", "القمح للغرب والشعير للشرق", "النخيل للجنوب والكرمة للشمال"],
-        ans: 0,
-        exp: "زهرة اللوتس للوجه البحري ونبات الأسل أو السعاد للوجه القبلي."
-      },
-      {
-        q: "اقتصرت الأساور في عصري الدولة القديمة والوسطى على تزيين:",
-        opts: ["المعاصم فقط دون العضد أو أعلى الذراع", "العضد وأعلى الذراع فقط", "الكواحل فقط", "الرقبة فقط"],
-        ans: 0,
-        exp: "كانت الأساور وحدها تُستخدم لزينة المعاصم ولم تُستخدم أساور لتزيين العضد أو أعلى الذراع في الدولة القديمة والوسطى."
-      },
-      {
-        q: "تُصنع الخلاخيل من مواد «..........» من الأساور حتى لا تعوق حركة القدم:",
-        opts: ["أرق سُمكًا", "أكثر سُمكًا", "أثقل وزنًا", "أكبر حجمًا"],
-        ans: 0,
-        exp: "صُنعت الخلاخيل من مواد أرق سُمكاً من الأساور لتتناسب مع وزن القدم ولا تعوق حركته."
-      },
-      {
-        q: "ظل استخدام الخلاخيل قاصرًا على النساء فقط حتى بداية عصر الرعامسة والأسرة:",
-        opts: ["التاسعة عشرة (19)", "الأولى (1)", "الثالثة (3)", "الثانية عشرة (12)"],
-        ans: 0,
-        exp: "كان استخدام الخلاخيل قاصراً على النساء فقط حتى بداية عصر الرعامسة والأسرة 19."
-      },
-
-      // 78-100: الأقراط والأواني الكانوبية
-      {
-        q: "تطورت صناعة الأقراط في «..........» ليظهر نوع جديد عُرف باسم «الأزرار» على شكل فطر عيش الغراب:",
-        opts: ["عصر العمارنة", "العصر العتيق", "عصر ما قبل الأسرات", "الأسرة الأولى"],
-        ans: 0,
-        exp: "في عصر العمارنة ظهر نوع جديد من الأقراط عُرف باسم «الأزرار» على شكل فطر عيش الغراب."
-      },
-      {
-        q: "تبدأ عملية التحنيط بتفريغ الجمجمة بواسطة مثقاب ثم تفريغ الأحشاء ما عدا عضو:",
-        opts: ["القلب", "الكبد", "الرئتين", "المعدة"],
-        ans: 0,
-        exp: "تُفرّغ الأحشاء ما عدا عضو القلب لوضعه في ميزان المحاكمة، وتُحنّط باقي الأحشاء وتُنظّف بالنبيذ والعطور."
-      },
-      {
-        q: "في طقوس تتويج الملك، أُطلقت أربعة طيور في الاتجاهات الأصلية الأربعة تحمل أسماء:",
-        opts: ["أبناء حورس الأربعة", "آلهة التاسوع", "الثالوث الطيبي", "أعمدة شو"],
-        ans: 0,
-        exp: "كانت الطيور الأربعة تحمل أسماء أبناء حورس الأربعة الذين يحمون الأواني الكانوبية لأحشاء الملك."
-      },
-      {
-        q: "أطلق الإغريق اسم بطلهم الأسطوري «كانوبوس» ربان سفينة مينلاوس على الميناء المصري الذي اسمه بالقبطية:",
-        opts: ["أبوقير (وحرفيًا القديس كير)", "تانيس", "أواريس", "اللاهون"],
-        ans: 0,
-        exp: "أطلق الإغريق اسم كانوبوس على أبوقير (بالقبطية؛ وحرفياً القديس كير) حيث عُبد تمثال أوزيريس في صورة إناء بغطاء رأس إله."
-      },
-      {
-        q: "تُصنع الأواني الكانوبية عادة من:",
-        opts: ["الكالسيت «الألباستر» أو الحجر الجيري أو الفخار أو الخزف", "الذهب والفضة فقط", "الخشب والصوف فقط", "الإلكتروم والرصاص"],
-        ans: 0,
-        exp: "تُصنع عادة من الكالسيت «الألباستر» أو الحجر الجيري أو الفخار أو الخزف."
-      },
-      {
-        q: "ظهرت الأواني الكانوبية في بداية العصور التاريخية بأغطية:",
-        opts: ["مستوية", "على هيئة رؤوس الملوك", "على هيئة أزهار لوتس", "على هيئة ثعابين كوبرا"],
-        ans: 0,
-        exp: "ظهرت بأغطية مستوية مع بداية العصور التاريخية، ثم نُحتت على شكل رأس إله."
-      },
-      {
-        q: "منذ بداية عهد ملوك «..........» أصبحت أغطية الأواني الكانوبية على شكل رؤوسهم:",
-        opts: ["الدولة الحديثة", "الدولة القديمة", "العصر العتيق", "عصر ما قبل الأسرات"],
-        ans: 0,
-        exp: "منذ بداية عهد ملوك الدولة الحديثة أصبحت أغطية الأواني الكانوبية على شكل رؤوسهم."
-      },
-      {
-        q: "«رع حور أختي» صورة من صور إله الشمس مركبة من الإله رع ومعه:",
-        opts: ["حورس الأفقي", "الإله ست", "الإله بتاح", "الإله خنوم"],
-        ans: 0,
-        exp: "رع حور أختي صورة مركبة من الإله رع ومعه حورس الأفقي."
-      },
-      {
-        q: "كان «حورس الأكبر» أحد ثالوث معبد كوم أمبو المكون من:",
-        opts: ["حور ور – تاسنت نفرت – با آن تاوي", "سيرابيس – إيزيس – هاربوكراتيس", "آمون – موت – خونسو", "أوزيريس – إيزيس – حورس"],
-        ans: 0,
-        exp: "ثالوث كوم أمبو: حور ور – تاسنت نفرت – با آن تاوي، بينما حورس الطفل (هاربوكراتيس) عضو في ثالوث الإسكندرية."
-      },
-      {
-        q: "كان «حورس الطفل» عضوًا في ثالوث الإسكندرية المكون من:",
-        opts: ["سيرابيس – إيزيس – هاربوكراتيس", "حور ور – تاسنت نفرت – با آن تاوي", "رع – حور – أختي", "شو – تفنوت – جب"],
-        ans: 0,
-        exp: "ثالوث الإسكندرية: سيرابيس – إيزيس – هاربوكراتيس."
-      },
-      {
-        q: "حارس الكبد من أبناء حورس الأربعة والذي يُصوّر برأس إنسان هو:",
-        opts: ["ايمستي", "حابي", "دوا موت اف", "قبح سنو اف"],
-        ans: 0,
-        exp: "ايمستي برأس إنسان لحماية الكبد."
-      },
-      {
-        q: "حارس الرئتين من أبناء حورس الأربعة والذي يُصوّر برأس قرد هو:",
-        opts: ["حابي", "ايمستي", "دوا موت اف", "قبح سنو اف"],
-        ans: 0,
-        exp: "حابي برأس قرد لحماية الرئتين."
-      },
-      {
-        q: "حارس المعدة من أبناء حورس الأربعة والذي يُصوّر برأس ابن آوى هو:",
-        opts: ["دوا موت اف", "حابي", "ايمستي", "قبح سنو اف"],
-        ans: 0,
-        exp: "دوا موت اف برأس ابن آوى لحماية المعدة."
-      },
-      {
-        q: "حارس الأمعاء من أبناء حورس الأربعة والذي يُصوّر برأس صقر هو:",
-        opts: ["قبح سنو اف", "حابي", "ايمستي", "دوا موت اف"],
-        ans: 0,
-        exp: "قبح سنو اف برأس صقر لحماية الأمعاء."
-      },
-      {
-        q: "الإلهة الحامية للإله «حابي» (حارس الرئتين) هي:",
-        opts: ["نفتيس", "إيزيس", "نيت", "سرقت"],
-        ans: 0,
-        exp: "حابي تحت حماية الإلهة نفتيس."
-      },
-      {
-        q: "الإلهة الحامية للإله «ايمستي» (حارس الكبد) هي:",
-        opts: ["إيزيس", "نفتيس", "نيت", "سرقت"],
-        ans: 0,
-        exp: "ايمستي تحت حماية الإلهة إيزيس."
-      },
-      {
-        q: "الإلهة الحامية للإله «دوا موت اف» (حارس المعدة) هي:",
-        opts: ["نيت", "إيزيس", "نفتيس", "سرقت"],
-        ans: 0,
-        exp: "دوا موت اف تحت حماية الإلهة نيت."
-      },
-      {
-        q: "الإلهة الحامية للإله «قبح سنو اف» (حارس الأمعاء) هي:",
-        opts: ["سرقت", "إيزيس", "نفتيس", "نيت"],
-        ans: 0,
-        exp: "قبح سنو اف تحت حماية الإلهة سرقت."
-      },
-      {
-        q: "في وصف أبناء حورس، يمثل الإله «حابي» جهة «..........» ويمثل «ايمستي» جهة «..........»:",
-        opts: ["الشمال / الجنوب", "الشرق / الغرب", "الجنوب / الشمال", "الغرب / الشرق"],
-        ans: 0,
-        exp: "حابي يمثل الشمال وايمستي يمثل الجنوب."
-      },
-      {
-        q: "يعني اسم الإله «دوا موت اف»:",
-        opts: ["المتعبد لأمه", "مطهر أخيه", "العدائي أو الوزتين", "الواسع"],
-        ans: 0,
-        exp: "دوا موت اف يعني «المتعبد لأمه»، وقبح سنو اف يعني «مطهر أخيه»."
-      },
-      {
-        q: "يعني اسم الإله «قبح سنو اف»:",
-        opts: ["مطهر أخيه", "المتعبد لأمه", "المجيب", "الحارس"],
-        ans: 0,
-        exp: "قبح سنو اف يعني «مطهر أخيه»."
-      },
-      {
-        q: "يُعتبر كل إله من أبناء حورس الأربعة واحدًا من الأعمدة الأربعة الخاصة بالإله:",
-        opts: ["شو", "ست", "بتاح", "خنوم"],
-        ans: 0,
-        exp: "يُعتبر كل منهم واحداً من الأعمدة الأربعة الخاصة بالإله شو."
-      },
-      {
-        q: "الفصل من كتاب الموتى الذي يرد فيه حديث أبناء حورس الأربعة لحماية المتوفى هو:",
-        opts: ["الفصل 151ب", "الفصل السادس", "الفصل الأول", "الفصل العاشر"],
-        ans: 0,
-        exp: "يحدثنا كل من أبناء حورس الأربعة في كتاب الموتى في الفصل 151ب."
-      }
-    ];
-
-    const TF_QUESTIONS = [
-      { q: "حرص الأحياء على حمل التمائم كما وُضعت للمتوفين أيضًا في مصر القديمة.", ans: true, exp: "صواب؛ التمائم استُخدمت للأحياء وللموتى معًا." },
-      { q: "تُعرّف التميمة بأنها كل ما يُعلّق لجلب النفع أو درء الضرر.", ans: true, exp: "صواب؛ هذا تعريف التميمة في المحاضرة." },
-      { q: "كلمة «وجاو» في أسماء التمائم المصرية القديمة تعني الحراسة.", ans: false, exp: "خطأ؛ «وجاو» تعني الشفاء، أما «سا» فتعني الحراسة." },
-      { q: "«مكت حعو» تعني حماية الأعضاء و«نهت» تعني الحرز أو الوقاية.", ans: true, exp: "صواب." },
-      { q: "نشر العالم شبيجلبرج بردية ديموطيقية تؤكد أثر مادة التميمة في قوتها السحرية.", ans: true, exp: "صواب." },
-      { q: "تظل الطاقة السحرية للتميمة فاعلة حتى بعد زوال التعويذة المكتوبة أو المتلوة عليها.", ans: false, exp: "خطأ؛ تظل فعالة ما دامت التعويذة قائمة عليها." },
-      { q: "التأثير البديل للتميمة يعني أن تكون بديلًا رمزيًا لعضو مفقود في المومياء.", ans: true, exp: "صواب." },
-      { q: "ارتبطت تميمة عين أوجات بالتأثير النفسي والحماية من العين الشريرة.", ans: true, exp: "صواب." },
-      { q: "إصابة تميمة عين أوجات بسهم ترمز إلى تدمير الشر الذي قد تحمله العين الشريرة.", ans: true, exp: "صواب." },
-      { q: "استُخدمت مخالب الطيور الجارحة كتمائم للدفاع عن النفس لما تحمله من شراسة وقوة غريزية.", ans: true, exp: "صواب." },
-      { q: "يمثل الثور رمز القوة والخصوبة، بينما يمثل الأسد رمز الشجاعة والسيادة.", ans: true, exp: "صواب." },
-      { q: "تميمة الكبش تجسد الإله خنوم خالق البشر على عجلة الفخار.", ans: true, exp: "صواب." },
-      { q: "تميمة القطة تمثل تجليًا للإلهة باستت وتجسد الرعاية والحماية الدنيوية.", ans: true, exp: "صواب." },
-      { q: "ارتبطت تمائم الضفادع بالمعبودة «حقات» وعُثر عليها بكثرة في أبيدوس.", ans: true, exp: "صواب." },
-      { q: "تجسد الضفدعة الحماية الدنيوية بينما تجسد القطة الحياة والتجدد الأخروي.", ans: false, exp: "خطأ؛ العكس: القطة للحماية الدنيوية والضفدعة (حقات) للحياة والبعث والتجدد في العالم الآخر." },
-      { q: "ارتبط العقرب بالمعبودة «سلكت» حارسة المسافرين والنساء أثناء الولادة.", ans: true, exp: "صواب." },
-      { q: "ورد في النص السحري للعقرب أن أقدام المسافر هي الصقور السبعة التي تقف في مقدمة قارب رع.", ans: true, exp: "صواب." },
-      { q: "ارتبطت الجرادة بالوفرة والخصوبة نتيجة لتكاثرها السريع.", ans: true, exp: "صواب." },
-      { q: "ارتبط الجعران بالإله «خبري» ممثل شمس الصباح التي تتجدد كل يوم.", ans: true, exp: "صواب." },
-      { q: "مُنحت تميمة الذبابة كمكافأة شرفية للمحاربين لشجاعتهم ومثابرتهم.", ans: true, exp: "صواب." },
-      { q: "قدّس المصري القديم القلب لوظيفته البيولوجية في ضخ الدم فقط.", ans: false, exp: "خطأ؛ قدّسه لكونه مقر العقل والإرادة والعواطف ومخزن الذاكرة." },
-      { q: "تُكتب تعاويذ حماية القلب الأربع من كتاب الموتى عادة على ظهر التميمة.", ans: true, exp: "صواب." },
-      { q: "يرمز التاج الأبيض «حج» لمصر العليا ويرتبط بالإلهة نخبت.", ans: true, exp: "صواب." },
-      { q: "يرمز التاج الأحمر «دِشرت» لمصر السفلى ويرتبط بالإلهة واجيت.", ans: true, exp: "صواب." },
-      { q: "ظهر التاج الأزرق «خِبرِش» لأول مرة في عهد الملك أحمس بعد طرد الهكسوس.", ans: false, exp: "خطأ؛ ظهر في الفترة الانتقالية الثانية في عهد الملك كامس خلال حملاته ضد الهكسوس." },
-      { q: "تغطي التاج الأزرق «خِبرِش» دوائر ذهبية صغيرة تمثل قرص الشمس.", ans: true, exp: "صواب." },
-      { q: "ينتهي صولجان الواس من أعلاه برأس حيوان أسطوري ومن أسفله بقاعدة شوكية.", ans: true, exp: "صواب." },
-      { q: "في علامة العنخ، تمثل الحلقة العلوية السماء والخط الأفقي الأرض والخط الرأسي نزول الطاقة الإلهية.", ans: true, exp: "صواب." },
-      { q: "اجتماع عمود الجد مع عقدة التيت يجسد وحدة القوة الخلاقة بين أوزيريس وإيزيس.", ans: true, exp: "صواب." },
-      { q: "توضع تميمة عقدة التيت عادة على قدم المتوفى.", ans: false, exp: "خطأ؛ توضع عادة على صدر المتوفى ضمن لفائف الكتان." },
-      { q: "كانت التمائم التي تصوّر الآلهة قليلة جدًا قبل الدولة الحديثة، وبرزت تمائم «بس» بين تلك القلة.", ans: true, exp: "صواب." },
-      { q: "يُصوّر المعبود «بس» غالبًا كقزم قصير الجسد مقوّس الساقين عريض الوجه بارز اللسان تعلو رأسه ريشات طويلة.", ans: true, exp: "صواب." },
-      { q: "يُعد «شوابتي» أقدم مسمى في الدولة الوسطى، و«وشبتي» مشتق من الفعل وشب بمعنى يُجيب، واستقر «أوشابتي» في العصور المتأخرة.", ans: true, exp: "صواب." },
-      { q: "كان يُعتقد أن أوزير سيستدعي كل المتوفين للعمل في حقل إيارو دون استثناء.", ans: true, exp: "صواب." },
-      { q: "تُنقش تعويذة الأوشابتي المأخوذة من الفصل السادس من كتاب الموتى لتفعيله سحريًا.", ans: true, exp: "صواب." },
-      { q: "من المهام المذكورة للأوشابتي نقل الرمال من الغرب إلى الشرق.", ans: false, exp: "خطأ؛ نقل الرمال من الشرق إلى الغرب." },
-      { q: "كانت تماثيل الأوشابتي في الدولة الوسطى تحمل أدوات زراعية منذ بدايتها.", ans: false, exp: "خطأ؛ لم تكن تحمل أدوات زراعية في بدايتها بل كانت تمثيلاً للمتوفى نفسه." },
-      { q: "ظهرت بعض تماثيل الأوشابتي في الدولة الحديثة بملابس الأحياء (النقبة المثنية).", ans: true, exp: "صواب." },
-      { q: "تحولت صناعة الأوشابتي في العصر المتأخر إلى «قوالب» لإنتاج أعداد كبيرة.", ans: true, exp: "صواب." },
-      { q: "النظام الكامل للأوشابتي في العصر المتأخر هو 401 تمثال: 365 عاملاً + 36 رئيساً.", ans: true, exp: "صواب." },
-      { q: "يمسك المشرفون الـ 36 في تماثيل الأوشابتي بالفؤوس لحرث الأرض.", ans: false, exp: "خطأ؛ يرتدون النقبة ويمسكون بالسياط لإدارة العمال." },
-      { q: "الفيانس هو المادة الأكثر شيوعًا وارتباطًا بتماثيل الأوشابتي خاصة بالأزرق والتركواز.", ans: true, exp: "صواب." },
-      { q: "استُخدم الفخار كبديل اقتصادي لعامة الشعب، والبرونز ظهر في حالات نادرة جدًا لشخصيات رفيعة.", ans: true, exp: "صواب." },
-      { q: "تُظهر الهيئة المومياوية للأوشابتي الرأس واليدين المتقاطعتين على الصدر فقط.", ans: true, exp: "صواب." },
-      { q: "تعني كلمة «ختم» في المصرية القديمة الحفظ أو الغلق أو الشيء المحفوظ.", ans: true, exp: "صواب." },
-      { q: "بدأ استعمال الأختام في مصر منذ العصر العتيق في الأسرتين الأولى والثانية.", ans: true, exp: "صواب." },
-      { q: "انقسمت الأختام المصرية القديمة إلى ثلاثة أنواع أهمها الأختام الأسطوانية والجعارين.", ans: true, exp: "صواب." },
-      { q: "تمدنا الأختام بمعلومات فنية ولغوية وأثرية مهمة لعلماء الآثار.", ans: true, exp: "صواب." },
-      { q: "الأختام الأسطوانية هي الأقدم منذ عصر الأسرة الأولى (قبل 3200 ق.م).", ans: true, exp: "صواب." },
-      { q: "يتراوح الختم الأسطواني بين طول 6.5 سم وقطر 2.5 سم.", ans: true, exp: "صواب." },
-      { q: "يُفرّغ الختم الأسطواني من المنتصف ليمر به خيط أو أنبوب خشبي أو معدني.", ans: true, exp: "صواب." },
-      { q: "صغر حجم الختم الأسطواني مع الوقت ليُستخدم كخاتم أو قلادة.", ans: true, exp: "صواب." },
-      { q: "استخدم الرجال فقط الأختام الأسطوانية دون النساء.", ans: false, exp: "خطأ؛ استخدم الرجال والنساء الأختام على حد سواء." },
-      { q: "تُعد الأختام سجلاً إداريًا مهمًا لمعرفة نظام الحكم والوظائف المهمة في الفترات المبكرة.", ans: true, exp: "صواب." },
-      { q: "صُنعت الأختام الأسطوانية في البداية من الطين المحروق ثم الخشب ثم الأحجار الصلدة ثم كافة الأحجار والمعادن.", ans: true, exp: "صواب." },
-      { q: "اختفت الأختام الأسطوانية تمامًا مع ظهور أختام الجعارين في النصف الثاني من الدولة الحديثة.", ans: false, exp: "خطأ؛ ظلت الأختام الأسطوانية تُستعمل إلى جانب الأختام على شكل جعارين." },
-      { q: "شاع استخدام الجعارين كأختام في عصر الانتقال الثالث والعصر المتأخر.", ans: true, exp: "صواب." },
-      { q: "من أسباب استخدام أختام الجعارين صلتها بعقيدة الإله رع وكون الجعران رمزًا للقلب واستخدامها كزينة حول الرقبة.", ans: true, exp: "صواب." },
-      { q: "الأشكال الآدمية والحيوانية هي الأقدم على الأختام منذ عصر ما قبل الأسرات ثم بدأت في التلاشي.", ans: true, exp: "صواب." },
-      { q: "ترجع أغلب المناظر الآدمية والحيوانية على الأختام غالباً إلى الدلتا وشمال شرق مصر.", ans: true, exp: "صواب." },
-      { q: "تُكتب الأختام التي تحمل أسماء في صفوف أفقية مع مخصص للرجل الواقف ويرتدي شعر مستعار.", ans: true, exp: "صواب." },
-      { q: "أقدم ختم يحمل اسم شخص هو للملك نعرمر مؤسس الأسرة الأولى وختم للملك جسر (الأسرة الثالثة).", ans: true, exp: "صواب." },
-      { q: "في الدولة الوسطى والحديثة كان اسم صاحب الختم يُكتب مصحوبًا باسم الملك الذي عاش في عهده.", ans: true, exp: "صواب." },
-      { q: "ظهرت الأشكال الهندسية على الأختام في عصر الدولة الوسطى لتمييز ختم كل شخص ومنع الاختلاط.", ans: true, exp: "صواب." },
-      { q: "تشمل الحلي العقود والتمائم والأساور والخلاخيل والأقراط والخواتم والشعر المستعار.", ans: true, exp: "صواب." },
-      { q: "عُثر على أقدم نماذج الحلي في العصر الحجري الحديث بالفيوم ومرمدة بني سلامة.", ans: true, exp: "صواب." },
-      { q: "كانت حلي العالم الآخر تُصنع من الذهب الخالص فقط وتُثبّت بمشابك معدنية.", ans: false, exp: "خطأ؛ كانت تُصنع من مواد غير ثمينة نسبياً (كالخشب والجص المذهبين والحجر والقيشاني والعظم والعاج والطين) وتُثبّت بخيط بلا مشابك." },
-      { q: "يُستعان برسوم الحلي على توابيت الدولة الوسطى كبديل دائم أو خشية السرقة.", ans: true, exp: "صواب." },
-      { q: "كان قص الشعر لأغراض صحية ووقائية خاصة لمناخ مصر العليا.", ans: true, exp: "صواب." },
-      { q: "تعود الباروكة ذات الصفوف الجانبية من الأزهار الذهبية والخرز الأنبوبي لإحدى زوجات تحتمس الثالث (الأسرة 18).", ans: true, exp: "صواب." },
-      { q: "عُثر على إكليل الأميرة سات حتحور انت في مقبرتها بالمجموعة الجنائزية لسنوسرت الثاني باللاهون، وهو في المتحف المصري.", ans: true, exp: "صواب." },
-      { q: "يحتوي إكليل الأميرة سات حتحور انت على 15 زهرة وكوبرا، وشرائط ذهبية علوية بشكل الريشتين العاليتين.", ans: true, exp: "صواب." },
-      { q: "إكليل رؤوس الغزلان من الإلكتروم (عرض 5 سم) محفوظ في متحف متروبوليتان بنيويورك ويرتبط بالهكسوس في أفاريس.", ans: true, exp: "صواب." },
-      { q: "أخذت القلائد في الدولة الوسطى الطابع النوبي إلى حد ما، وتطورت في الدولة الحديثة بأشكال مركبة ومتداخلة.", ans: true, exp: "صواب." },
-      { q: "في القلائد الجنائزية يطلب الكاهن من إيزيس حماية المتوفى منذ يوم دفنه.", ans: true, exp: "صواب." },
-      { q: "لفظ «الأوسخ» في المصرية القديمة يعني «الواسع»، وشُبّه احتضانه للصدر باحتضان أتوم للتاسوع.", ans: true, exp: "صواب." },
-      { q: "اقتصرت قلادة الأوسخ على الملوك فقط ولم يلبسها عامة الشعب.", ans: false, exp: "خطأ؛ تحلى بها الملوك والآلهة وسائر طبقات الشعب وفقاً ليسر وسعة كل فرد." },
-      { q: "الصدريات (وسخت) منذ الدولة الحديثة أصبحت تُعطى للمتوفى كتمائم مزخرفة بالآلهة ومركب الشمس والجعران.", ans: true, exp: "صواب." },
-      { q: "في صدرية توت عنخ آمون (كتالوج كارتر 265\"5) استُعيض بجسم ورأس الصقر بجعران من العقيق الأبيض يرمز لخبري.", ans: true, exp: "صواب." },
-      { q: "اقتصرت الأساور في الدولة القديمة والوسطى على المعاصم ولم تُستخدم أساور للعضد أو أعلى الذراع.", ans: true, exp: "صواب." },
-      { q: "يرجع أقدم استخدام للأساور من معدن الذهب إلى عصور ما قبل الأسرات.", ans: true, exp: "صواب." },
-      { q: "صُنعت الأساور من مواد أرق سُمكاً من الخلاخيل.", ans: false, exp: "خطأ؛ العكس: الخلاخيل أرق سُمكاً من الأساور حتى لا تعوق حركة القدم." },
-      { q: "ظل استخدام الخلاخيل قاصرًا على النساء فقط حتى بداية عصر الرعامسة والأسرة 19.", ans: true, exp: "صواب." },
-      { q: "شاع تزيين الأذن بالأقراط منذ عصر الانتقال الثاني واستخدمها الرجال والنساء على حد سواء.", ans: true, exp: "صواب." },
-      { q: "ظهر نوع الأقراط المسمى «الأزرار» على شكل فطر عيش الغراب في عصر العمارنة.", ans: true, exp: "صواب." },
-      { q: "أدرك الضمير الأخلاقي في مصر القديمة معاني الحق والعدل والحساب والجنة والعذاب قبل أي شعب قديم.", ans: true, exp: "صواب." },
-      { q: "تبدأ عملية التحنيط بتفريغ الجمجمة بمثقاب وتفريغ الأحشاء ما عدا القلب لوضعه في ميزان المحاكمة.", ans: true, exp: "صواب." },
-      { q: "تُحنّط باقي الأحشاء وتُنظّف بالنبيذ والعطور.", ans: true, exp: "صواب." },
-      { q: "في طقوس التتويج أُطلقت أربعة طيور في الاتجاهات الأصلية الأربعة بأسماء أبناء حورس الأربعة.", ans: true, exp: "صواب." },
-      { q: "أطلق الإغريق اسم بطلهم «كانوبوس» على أبوقير (القديس كير)، ومن هنا جاء مصطلح «إناء كانوبي» دون أصل أثري مصري.", ans: true, exp: "صواب." },
-      { q: "تُصنع الأواني الكانوبية عادة من الكالسيت «الألباستر» أو الحجر الجيري أو الفخار أو الخزف.", ans: true, exp: "صواب." },
-      { q: "ظهرت الأواني الكانوبية في بداية العصور التاريخية بأغطية مستوية ثم تطورت إلى رؤوس آلهة ثم رؤوس الملوك في الدولة الحديثة.", ans: true, exp: "صواب." },
-      { q: "استعمل الذوق الحديث الجرار الكانوبية كأدوات للزينة دون الاهتمام باستعمالاتها التشريحية أو الدينية.", ans: true, exp: "صواب." },
-      { q: "«رع حور أختي» صورة مركبة من الإله رع ومعه حورس الأفقي.", ans: true, exp: "صواب." },
-      { q: "حورس الأكبر أحد ثالوث كوم أمبو (حور ور – تاسنت نفرت – با آن تاوي)، وحورس الطفل عضو في ثالوث الإسكندرية (سيرابيس – إيزيس – هاربوكراتيس).", ans: true, exp: "صواب." },
-      { q: "ايمستي برأس إنسان يحمي الكبد تحت حماية إيزيس ويمثل الجنوب.", ans: true, exp: "صواب." },
-      { q: "حابي برأس قرد يحمي الرئتين تحت حماية نفتيس ويمثل الشمال.", ans: true, exp: "صواب." },
-      { q: "دوا موت اف برأس ابن آوى (وأحيانًا صقر) يحمي المعدة تحت حماية نيت، واسمه «المتعبد لأمه».", ans: true, exp: "صواب." },
-      { q: "قبح سنو اف برأس صقر (وأحيانًا ابن آوى) يحمي الأمعاء تحت حماية سرقت، واسمه «مطهر أخيه».", ans: true, exp: "صواب." },
-      { q: "يُعتبر كل من أبناء حورس الأربعة واحدًا من الأعمدة الأربعة الخاصة بالإله شو، ويرد حديثهم في الفصل 151ب من كتاب الموتى.", ans: true, exp: "صواب." }
-    ];
-
-    const ESSAY_QUESTIONS = [
-      {
-        q: "1. عرّف التميمة واذكر اشتقاقها اللغوي في المصرية القديمة وما يقابلها في العربية واللاتينية، وأسماءها الوظيفية الأربعة.",
-        ans: "التميمة هي كل ما يُعلّق لجلب النفع أو درء الضرر. اشتقت من الفعل المصري القديم «يتمتم» (ينطق بالكلام السحري الخفي)، ويقابلها بالعربية «يرقي» و«يعوذ»، وباللاتينية Amuletus. ومن أسمائها الوظيفية: مكت حعو (حماية الأعضاء)، وجاو (الشفاء)، سا (الحراسة)، نهت (الحرز أو الوقاية)."
-      },
-      {
-        q: "2. وضّح الأغراض والتأثيرات الثلاثة للتمائم مع ذكر مثال لكل منها.",
-        ans: "1- الغرض السحري: حفظ الجسد من الشرور والأرواح المؤذية وجلب البركة (مثل معاملة الحلي كتمائم). 2- التأثير النفسي: منح الطمأنينة والثقة وإبعاد الحسد (مثل تميمة عين أوجات ضد العين الشريرة). 3- التأثير العضوي (والبديلي): الشفاء والوقاية البدنية (مثل سوار الثعبان لوقاية الفتاة من لدغ الأفاعي) أو تعويض عضو مفقود في المومياء."
-      },
-      {
-        q: "3. قارن بين رمزية «القطة» و«الضفدعة» في التمائم الحيوانية المصرية القديمة.",
-        ans: "القطة تمثل تجليًا للإلهة باستت ربة الحماية والأنوثة والوداعة وتجسد الرعاية والحماية الدنيوية. أما الضفدعة فترتبط بالمعبودة «حقات» ربة الحياة والبعث والتجدد، وتُصوّر حاملة علامة عنخ، وارتبطت بالماء والطمي والفيضان، وتجلب البركة وكثرة النسل وتساعد المتوفى على تجاوز عطش العالم الآخر."
-      },
-      {
-        q: "4. اشرح الدلالة الرمزية لتميمة «العقرب» وتميمة «الذبابة» في التمائم الحشرية.",
-        ans: "العقرب يرتبط بالمعبودة «سلكت» حارسة المسافرين والنساء أثناء الولادة ويحمي من لدغات الحشرات والزواحف السامة (وورد نص الصقور السبعة في مقدمة قارب رع). الذبابة رمز للقوة والثبات والمثابرة وعدم الاستسلام، لذا مُنحت كمكافأة شرفية للمحاربين ووضعت ضمن لفائف المومياوات والأكفان."
-      },
-      {
-        q: "5. لماذا قدّس المصري القديم «القلب»؟ وكيف كانت تُستخدم تميمة القلب في العقيدة الجنائزية؟",
-        ans: "قُدّس القلب لاعتباره مقر العقل والإرادة والعواطف ومخزن الذاكرة، وهو الذي يُوزن في محكمة أوزير أمام ريشة ماعت. تُصنع التميمة من العقيق أو البازلت أو الهيماتايت أو مواد زجاجية ذات بريق، وتوضع في المومياء ويُكتب على ظهرها عادة أربع تعاويذ من كتاب الموتى لحماية القلب."
-      },
-      {
-        q: "6. قارن بين التيجان الملكية الثلاثة (حج، دِشرت، خِبرِش) من حيث الرمزية والارتباط الديني أو التاريخي.",
-        ans: "1- التاج الأبيض «حج»: يرمز لمصر العليا ويرتبط بالإلهة نخبت. 2- التاج الأحمر «دِشرت»: يرمز لمصر السفلى والأراضي الحمراء الجافة المحيطة بالدلتا، ويرتبط بالإلهة واجيت (الكوبرا). 3- التاج الأزرق «خِبرِش»: يرتبط بالنصر العسكري وبالمعبود آمون، ظهر لأول مرة في الفترة الانتقالية الثانية في عهد الملك كامس ضد الهكسوس، وتغطيه دوائر ذهبية تمثل قرص الشمس."
-      },
-      {
-        q: "7. وضّح الدلالات الرمزية لكل من: صولجان الواس، علامة العنخ، عمود الجد، وعقدة التيت.",
-        ans: "صولجان الواس: السلطة والسيطرة والقوة والرخاء والعدالة (ينتهي بأعلى برأس حيوان أسطوري وبأسفل بقاعدة شوكية). علامة العنخ: الحياة الأبدية والربط بين السماء (الحلقة) والأرض (الخط الأفقي) عبر نزول الطاقة الإلهية (الخط الرأسي). عمود الجد: يمثل أوزيريس ويجسد الثبات والاستقرار والبعث. عقدة التيت (عقدة إيزيس): توضع على صدر المتوفى للحماية والبعث، واجتماعها مع عمود الجد يجسد وحدة أوزيريس وإيزيس."
-      },
-      {
-        q: "8. تحدّث عن هيئة المعبود «بس» (Bes) ودوره في الحياة الدنيا والعقيدة الجنائزية.",
-        ans: "يُصوّر كقزم قصير الجسد مقوّس الساقين عريض الوجه بارز اللسان تعلو رأسه ريشات طويلة. في الدنيا: ترتديه النساء والأطفال للحماية أثناء الحمل والولادة وطرد الأرواح الشريرة والكوابيس والأمراض وجلب البهجة. في الجنائز: يوضع في المقابر وعلى الأثاث الجنائزي كحارس روحي يضمن الولادة الجديدة."
-      },
-      {
-        q: "9. تتبّع التطور اللغوي لكلمة «أوشابتي» موضحًا دلالة كل مرحلة.",
-        ans: "1- شوابتي (Shabti): الأقدم في الدولة الوسطى، ويرجحه البعض لخشب الشواب. 2- وشبتي (Ushabti): مشتق من الفعل المصري القديم «وشب» بمعنى يُجيب أو المجيب. 3- أوشابتي: استقر في العصور المتأخرة للدلالة على التمثال الذي يستجيب لنداء المتوفى."
-      },
-      {
-        q: "10. اشرح وظيفة تماثيل الأوشابتي في العقيدة الجنائزية والنص السحري المنقوش عليها.",
-        ans: "تضمن للمتوفى الراحة الأبدية دون الإخلال بنظام الماعت في حقل إيارو حيث يُستدعى المتوفون للعمل الزراعي وشق الترع ونقل الرمال من الشرق إلى الغرب، فتنوب عنه سحريًا. يُنقش عليها الفصل السادس من كتاب الموتى لتجيب عند النداء: «ها أنا ذا.. أنا فاعل ذلك»."
-      },
-      {
-        q: "11. وضّح التطور التاريخي والتنظيم الإداري لتماثيل الأوشابتي من الدولة الوسطى حتى العصر المتأخر.",
-        ans: "1- الدولة الوسطى: تمثال أو اثنان كبديل لتماثيل الخدم، دون أدوات زراعية في البداية. 2- الدولة الحديثة: زيادة كبيرة في الأعداد داخل صناديق خشبية وظهور الأدوات الزراعية وملابس الأحياء (النقبة المثنية). 3- العصر المتأخر (الأسرات 26-30): تنميط بقوالب؛ النظام النموذجي 401 تمثال (365 عاملاً + 36 رئيساً بنظام العشرة يلبسون النقبة ويمسكون سوطاً)، مع عمود الظهر والقاعدة المربعة."
-      },
-      {
-        q: "12. اذكر أهم الخامات المستخدمة في صناعة الأوشابتي وسماته الشكلية.",
-        ans: "الخامات: الفيانس (الأكثر شيوعاً خاصة الأزرق والتركواز)، الحجر (صلب كالشيست والبازلت والجرانيت للملوك والنبلاء، وجير ناعم)، الخشب (وقد يُغطى بالجص ويُلوّن)، الفخار (بديل اقتصادي للعامة)، والبرونز (نادر جداً لشخصيات رفيعة)، والشمع. السمات الشكلية: هيئة مومياوية يظهر منها الرأس واليدان المتقاطعتان، الباروكة الثلاثية، والفأس والمعول والسلة (المقطف)."
-      },
-      {
-        q: "13. عرّف الختم في اللغة المصرية القديمة، واذكر بدايته وأنواعه وأهميته لعلماء الآثار.",
-        ans: "كلمة ختم تعني الحفظ أو الغلق أو الشيء المحفوظ. بدأ استعمالها منذ العصر العتيق في الأسرتين الأولى والثانية، وانقسمت إلى ثلاثة أنواع أهمها الأختام الأسطوانية والأختام على شكل جعران. وتمد علماء الآثار بمعلومات فنية ولغوية وأثرية وتُعد سجلاً إدارياً مهماً لنظام الحكم والوظائف المبكرة."
-      },
-      {
-        q: "14. اشرح خصائص «الأختام الأسطوانية» من حيث المقاسات وطريقة الاستخدام وتطور المواد.",
-        ans: "هي أقدم الأختام منذ الأسرة الأولى (قبل 3200 ق.م)، طولها نحو 6.5 سم وقطرها 2.5 سم، مفرغة من المنتصف ليمر بها خيط أو أنبوب خشبي أو معدني للإمساك والختم. صغرت مع الوقت لتُستخدم كخاتم أو قلادة، واستخدمها الرجال والنساء. تطورت موادها من الطين المحروق ثم الخشب ثم الأحجار الصلدة ثم كافة الأحجار والمعادن (اللازورد، المرمر، العقيق الأحمر، الحجر البلوري، الهيماتيت، العاج، الذهب، الفضة)."
-      },
-      {
-        q: "15. اذكر أسباب استخدام الأختام على شكل جعارين وفترة ظهورها وشيوعها.",
-        ans: "ظهرت في النصف الثاني من الدولة الحديثة مع بقاء الأسطوانية إلى جانبها، وشاع استخدامها كأختام في عصر الانتقال الثالث والعصر المتأخر. أسباب استخدامها: 1- صلتها بعقيدة الإله رع وكون الجعران رمزاً للقلب. 2- استخدامها كزينة حول الرقبة كعقد أو تميمة."
-      },
-      {
-        q: "16. قارن بين الأقسام الثلاثة للمناظر والنقوش على الأختام المصرية القديمة.",
-        ans: "1- أشكال آدمية وحيوانية: الأقدم منذ ما قبل الأسرات ثم تلاشت، تمثل الإنسان في أوضاع كالصيد والرقص وتُرجع غالباً للدلتا وشمال شرق مصر. 2- نصوص لغوية: منذ ما قبل الأسرات، تُكتب في صفوف أفقية مع مخصص الرجل الواقف ذي الشعر المستعار؛ أقدمها أختام نعرمر (الأسرة 1) وجسر (الأسرة 3)، وفي الوسطى والحديثة يُكتب اسم صاحب الختم مع اسم الملك. 3- أشكال هندسية: ظهرت في الدولة الوسطى؛ خطوط متعرجة أو متقاطعة أو حلزونية لمنع الاختلاط وتمييز كل ختم."
-      },
-      {
-        q: "17. فرّق بين حلي الحياة الدنيا وحلي العالم الآخر من حيث الوظيفة والمواد والتثبيت.",
-        ans: "حلي الحياة الدنيا: للتزيين والتفاخر والجاذبية وإبراز الملابس (خاصة للطبقات المتوسطة والعليا) بجانب دورها كتمائم. حلي العالم الآخر: للتزيين والحماية السحرية من الشرور، صُنعت من مواد غير ثمينة نسبياً (خشب مذهب، جص مذهب، حجر، قيشاني، عظم، عاج، طين) لا تصلح للحياة اليومية لثقلها وهشاشتها، وتُثبّت بخيط بلا مشابك، ويُستعان برسوم توابيت الدولة الوسطى للتمييز بينها."
-      },
-      {
-        q: "18. تحدّث عن أهم نماذج حلي الرأس (الأكاليل والباروكات) الواردة في محاضرة الحلي.",
-        ans: "1- باروكة إحدى زوجات تحتمس الثالث (الأسرة 18): صفان جانبيان من أزهار ذهبية مرصعة بأحجار ملونة متشابكة مع صفوف رأسية من خرز ذهب أنبوبي دقيق. 2- إكليل الأميرة سات حتحور انت (مقبرة سنوسرت الثاني باللاهون، بالمتحف المصري): شريط ذهب بـ 15 زهرة وكوبرا مطعم بالعقيق الأحمر واللازورد وعجينة زجاج أخضر مع شرائط علوية بشكل الريشتين العاليتين وقطع متحركة للجانبين والرقبة. 3- أكليل رؤوس الغزلان (متحف متروبوليتان): إلكتروم بعرض 5 سم، بإلهام أو استيراد آسيوي مرتبط بالهكسوس في أفاريس (الأسرة 15)."
-      },
-      {
-        q: "19. اشرح أصل تسمية «الأواني الكانوبية» وتطور أشكال أغطيتها عبر العصور.",
-        ans: "نسبها الإغريق إلى بطلهم الأسطوري «كانوبوس» ربان سفينة مينلاوس الذي أُطلق اسمه على ميناء أبوقير (القديس كير بالقبطية)، حيث عُبد أوزيريس كإناء بغطاء رأس إله؛ فأطلق علماء المصريات الأوائل اسم «إناء كانوبي» على كل إناء ذي غطاء برأس آدمي دون أصل أثري مصري. تطورت أغطيتها من مستوية في بداية العصور التاريخية، ثم رؤوس آلهة، ومنذ بداية ملوك الدولة الحديثة أصبحت على شكل رؤوس الملوك."
-      },
-      {
-        q: "20. اعقد مقارنة كاملة بين أبناء حورس الأربعة من حيث الهيئة، العضو المحمي، الإلهة الحامية، الجهة، ومعنى الاسم.",
-        ans: "1- ايمستي: رأس إنسان، يحمي الكبد، تحميه إيزيس، جهة الجنوب، دوره إعادة حياة الجثة. 2- حابي: رأس قرد، يحمي الرئتين، تحميه نفتيس، جهة الشمال، اسمه «العدائي» أو «الوزتين». 3- دوا موت اف: رأس ابن آوى (وأحياناً صقر)، يحمي المعدة، تحميه نيت، جهة الشرق (والغرب في التتويج)، اسمه «المتعبد لأمه». 4- قبح سنو اف: رأس صقر (وأحياناً ابن آوى)، يحمي الأمعاء، تحميه سرقت، جهة الغرب (والشرق في التتويج)، اسمه «مطهر أخيه»."
-      }
-    ];
-
-    // =========================================================================
-    // حالة التطبيق والتفاعل
-    // =========================================================================
-
-    let activeTab = 'mcq';
-    let mcqSelections = {};
-    let tfSelections = {};
-    let isGraded = false;
-    let elapsedSeconds = 0;
-    let allExplanationsVisible = false;
-
-    const timerInterval = setInterval(() => {
-      if (!isGraded) {
-        elapsedSeconds++;
-        const mins = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
-        const secs = String(elapsedSeconds % 60).padStart(2, '0');
-        const badge = document.getElementById('timerBadge');
-        if (badge) badge.textContent = `⏱️ الوقت: ${mins}:${secs}`;
-      }
-    }, 1000);
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastBox');
-      if (!toast) return;
-      toast.textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2800);
-    }
-
-    function updateAnsweredBadge() {
-      const totalAnswered = Object.keys(mcqSelections).length + Object.keys(tfSelections).length;
-      const badge = document.getElementById('answeredBadge');
-      if (badge) badge.textContent = `📝 المُجاب: ${totalAnswered} / 200`;
-    }
-
-    function switchTab(tabName) {
-      activeTab = tabName;
-      ['mcq', 'tf', 'essay'].forEach((t) => {
-        const btn = document.getElementById(`tab-${t}`);
-        const panel = document.getElementById(`panel-${t}`);
-        if (btn) btn.classList.toggle('active', t === tabName);
-        if (panel) panel.classList.toggle('hidden', t !== tabName);
-      });
-      filterQuestions();
-    }
-
-    function renderMcqPanel() {
-      const panel = document.getElementById('panel-mcq');
-      if (!panel) return;
-      panel.innerHTML = MCQ_QUESTIONS.map((item, idx) => {
-        const chosen = mcqSelections[idx];
-        return `
-          <article class="q-card p-4 sm:p-5 rounded-2xl bg-slateCard border border-slate-800 shadow" data-search="${escapeAttr(item.q + ' ' + item.opts.join(' ') + ' ' + item.exp)}">
-            <div class="flex items-start gap-3 mb-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold shrink-0">
-                اختياري ${idx + 1}
-              </span>
-              <h3 class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${item.q}</h3>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              ${item.opts.map((opt, oIdx) => {
-                let stateClass = '';
-                if (isGraded) {
-                  if (oIdx === item.ans) stateClass = 'correct';
-                  else if (chosen === oIdx && oIdx !== item.ans) stateClass = 'wrong';
-                } else if (chosen === oIdx) {
-                  stateClass = 'selected';
-                }
-                const checkedAttr = chosen === oIdx ? 'checked' : '';
-                return `
-                  <label onclick="handleSelectMcq(${idx}, ${oIdx})" class="option-card ${stateClass} flex items-center gap-2.5 p-3 rounded-xl cursor-pointer text-xs sm:text-sm font-semibold">
-                    <input type="radio" name="mcq_${idx}" value="${oIdx}" ${checkedAttr} class="accent-amber-400 shrink-0" />
-                    <span>${opt}</span>
-                  </label>
-                `;
-              }).join('')}
-            </div>
-            <div id="mcq-exp-${idx}" class="${isGraded || allExplanationsVisible ? '' : 'hidden'} mt-3 p-3 rounded-xl bg-sky-500/10 border-r-4 border-sky-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
-              <span class="font-bold text-sky-300">💡 التوضيح: </span>${item.exp}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderTfPanel() {
-      const panel = document.getElementById('panel-tf');
-      if (!panel) return;
-      panel.innerHTML = TF_QUESTIONS.map((item, idx) => {
-        const chosen = tfSelections[idx];
-        let trueClass = '';
-        let falseClass = '';
-        if (isGraded) {
-          if (item.ans === true) trueClass = 'correct';
-          else falseClass = 'correct';
-          if (chosen !== undefined && chosen !== item.ans) {
-            if (chosen === true) trueClass = 'wrong';
-            else falseClass = 'wrong';
-          }
-        } else {
-          if (chosen === true) trueClass = 'selected';
-          if (chosen === false) falseClass = 'selected';
-        }
-        return `
-          <article class="q-card p-4 sm:p-5 rounded-2xl bg-slateCard border border-slate-800 shadow" data-search="${escapeAttr(item.q + ' ' + item.exp)}">
-            <div class="flex items-start gap-3 mb-3.5">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold shrink-0">
-                صح / خطأ ${idx + 1}
-              </span>
-              <h3 class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${item.q}</h3>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 max-w-md">
-              <label onclick="handleSelectTf(${idx}, true)" class="option-card ${trueClass} flex items-center justify-center gap-2 p-3 rounded-xl cursor-pointer text-xs sm:text-sm font-bold">
-                <input type="radio" name="tf_${idx}" value="true" ${chosen === true ? 'checked' : ''} class="accent-emerald-400" />
-                <span>✔️ صواب</span>
-              </label>
-              <label onclick="handleSelectTf(${idx}, false)" class="option-card ${falseClass} flex items-center justify-center gap-2 p-3 rounded-xl cursor-pointer text-xs sm:text-sm font-bold">
-                <input type="radio" name="tf_${idx}" value="false" ${chosen === false ? 'checked' : ''} class="accent-rose-400" />
-                <span>❌ خطأ</span>
-              </label>
-            </div>
-            <div id="tf-exp-${idx}" class="${isGraded || allExplanationsVisible ? '' : 'hidden'} mt-3 p-3 rounded-xl bg-sky-500/10 border-r-4 border-sky-400 text-xs sm:text-sm text-slate-200 leading-relaxed">
-              <span class="font-bold text-sky-300">💡 التوضيح: </span>${item.exp}
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    function renderEssayPanel() {
-      const panel = document.getElementById('panel-essay');
-      if (!panel) return;
-      panel.innerHTML = ESSAY_QUESTIONS.map((item, idx) => {
-        const showAns = allExplanationsVisible ? '' : 'hidden';
-        return `
-          <article class="q-card p-4 sm:p-5 rounded-2xl bg-slateCard border border-slate-800 shadow" data-search="${escapeAttr(item.q + ' ' + item.ans)}">
-            <div class="flex items-start gap-3 mb-3">
-              <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-extrabold shrink-0">
-                مقالي ${idx + 1}
-              </span>
-              <h3 class="text-sm sm:text-base font-bold text-slate-100 leading-relaxed">${item.q}</h3>
-            </div>
-            <textarea
-              rows="3"
-              placeholder="اكتب إجابتك هنا للمراجعة الذاتية..."
-              class="w-full p-3 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-xs sm:text-sm text-slate-100 placeholder-slate-500 mb-3"
-            ></textarea>
-            <button
-              type="button"
-              onclick="toggleSingleEssay(${idx})"
-              class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm cursor-pointer transition"
-            >
-              📖 إظهار / إخفاء الإجابة النموذجية
+<main>
+    <!-- =================================================================
+         التبويب 1: المحلل الصرفي والمترجم ولوحة جاردنر القياسية
+         ================================================================= -->
+    <section id="tab-analyzer" class="tab-panel active">
+        <!-- صيغ ونصوص أثرية جاهزة للتحليل الفوري -->
+        <div class="formulas-bar">
+            <span style="font-size:0.82rem; color:var(--gold-bright); font-weight:800;">📜 صيغ ونصوص أثرية موثقة:</span>
+            <button class="formula-pill" onclick="loadClassicText('𓇓𓏏𓈖𓊵𓏏𓊪 𓊨𓁹 𓎟𓊿')">
+                <span class="hiero">𓇓𓏏𓈖𓊵𓏏𓊪</span> صيغة القرابين
             </button>
-            <div id="essay-ans-${idx}" class="${showAns} mt-3 p-3.5 rounded-xl bg-emerald-500/10 border-r-4 border-emerald-400 text-xs sm:text-sm text-emerald-100 leading-relaxed">
-              <span class="font-bold text-emerald-300 block mb-1">✅ الإجابة النموذجية الكاملة:</span>
-              ${item.ans}
+            <button class="formula-pill" onclick="loadClassicText('𓋹𓍑𓋴 𓉐𓉻 𓎟𓇾𓇾')">
+                <span class="hiero">𓋹𓍑𓋴</span> الدعاء الملكي
+            </button>
+            <button class="formula-pill" onclick="loadClassicText('𓇓𓏏𓆤𓏏 𓅭𓇳 𓇋𓏠𓈖𓇳')">
+                <span class="hiero">𓇓𓏏𓆤𓏏</span> الألقاب الملكية
+            </button>
+            <button class="formula-pill" onclick="loadClassicText('𓆎𓅓𓏏𓊖 𓇋𓏏𓂋𓅱𓈗 𓋹')">
+                <span class="hiero">𓆎𓅓𓏏𓊖</span> مصر والنيل
+            </button>
+            <button class="formula-pill" onclick="loadClassicText('𓇍𓇋𓂻 𓅓𓊵𓏏𓊪 𓌢𓈖𓀀')">
+                <span class="hiero">𓇍𓇋𓂻 𓅓𓊵𓏏𓊪</span> تحية الوصول
+            </button>
+        </div>
+
+        <div class="analyzer-grid">
+            <!-- لوحة إدخال النص الهيروغليفي -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">𓏞 النص الهيروغليفي المُراد تحليله</div>
+                    <div style="display:flex; gap:6px;">
+                        <button class="btn" onclick="backspaceInput()">⌫ حذف</button>
+                        <button class="btn" onclick="insertToken(' ')">␣ مسافة</button>
+                        <button class="btn" onclick="copyElementValue('hiero-textarea')">📋 نسخ</button>
+                        <button class="btn" onclick="resetAnalyzer()">🗑️ مسح</button>
+                    </div>
+                </div>
+
+                <textarea id="hiero-textarea" class="hiero" placeholder="اكتب أو انقر على العلامات من لوحة جاردنر بالأسفل..."></textarea>
+
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px;">
+                    <div id="direction-indicator" class="direction-badge" onclick="toggleReadingDirection()" title="انقر لتبديل اتجاه القراءة">
+                        🧭 اتجاه القراءة: <span id="dir-text">من اليسار إلى اليمين (→)</span>
+                    </div>
+                    <span style="font-size:0.76rem; color:var(--text-muted);">* تُقرأ النقوش باتجاه وجوه الطيور والحيوانات</span>
+                </div>
+
+                <!-- البحث العكسي من العربية أو النسخ الصوتي -->
+                <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.08);">
+                    <label style="font-size:0.82rem; color:var(--gold-bright); font-weight:700; display:block; margin-bottom:6px;">
+                        🔄 تحويل فوري من العربية أو النسخ الصوتي (مثال: شمس، ملك، سلام، nfr، ꜥnḫ):
+                    </label>
+                    <input type="text" id="reverse-search-input" class="input-field" placeholder="اكتب كلمة عربية أو صوتية لتحويلها إلى هيروغليفية وتحليلها...">
+                </div>
             </div>
-          </article>
+
+            <!-- لوحة التحليل الصرفي والصوتي التفصيلي -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">🔬 التحليل الصرفي واللغوي للكلمات والعلامات</div>
+                    <button class="btn btn-teal" onclick="copyAnalysisSummary()">📋 نسخ التحليل</button>
+                </div>
+
+                <div id="analysis-results" class="word-analysis-list">
+                    <div style="text-align:center; padding:30px 15px; color:var(--text-muted);">
+                        <div class="hiero" style="font-size:2.6rem; color:var(--gold-main); margin-bottom:8px;">𓁹</div>
+                        أدخل علامات هيروغليفية أو اختر صيغة أثرية لعرض النسخ الصوتي الأكاديمي، المعنى، الوظيفة النحوية، وتفكيك كل علامة حسب تصنيف جاردنر.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- لوحة مفاتيح جاردنر القياسية -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">🏛️ لوحة جاردنر القياسية (Gardiner's Sign List)</div>
+                <input type="text" id="gardiner-search" class="input-field" style="max-width:300px;" placeholder="🔍 ابحث بكود جاردنر (R4, G17) أو الصوت أو المعنى...">
+            </div>
+
+            <!-- شريط الفئات (أبجدية + ثنائية وثلاثية + A إلى Aa) -->
+            <div id="gardiner-cat-tabs" class="gardiner-tabs-row"></div>
+
+            <!-- بطاقة فحص العلامة المختارة -->
+            <div id="sign-inspector" class="sign-inspector">
+                <div style="display:flex; align-items:center; gap:12px;">
+                    <span id="insp-glyph" class="hiero" style="font-size:2.4rem; color:var(--gold-bright);">𓋹</span>
+                    <div>
+                        <div style="font-weight:800; color:#fff; font-size:0.95rem;">
+                            كود جاردنر: <span id="insp-code" style="color:var(--gold-bright);">S34</span> • 
+                            النوع: <span id="insp-type" style="color:var(--turquoise);">علامة ثلاثية الصوت / رمزية</span>
+                        </div>
+                        <div style="font-size:0.83rem; color:var(--text-muted);">
+                            القيمة الصوتية: <strong id="insp-phonetic" class="translit" style="color:#fff;">ꜥnḫ</strong> | 
+                            الدلالة: <span id="insp-meaning">مفتاح الحياة (حياة / يعيش)</span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-gold" onclick="insertToken(document.getElementById('insp-glyph').textContent)">+ إدراج العلامة</button>
+            </div>
+
+            <div id="gardiner-signs-grid" class="gardiner-grid"></div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         التبويب 2: القاموس الأكاديمي والمفردات الشخصية (+240 كلمة)
+         ================================================================= -->
+    <section id="tab-dictionary" class="tab-panel">
+        <div class="card" style="margin-bottom:16px;">
+            <div class="dict-toolbar">
+                <input type="text" id="dict-query" class="input-field" placeholder="🔍 ابحث في أكثر من 240 كلمة (بالعربية، النسخ الصوتي، أو الهيروغليفية)...">
+                <select id="dict-cat-filter" class="input-field">
+                    <option value="all">جميع التصنيفات (+240 مدخل)</option>
+                    <option value="آلهة وملوك">👑 آلهة وملوك وألقاب</option>
+                    <option value="صيغ وعبارات">📜 صيغ وعبارات خالدة</option>
+                    <option value="الطبيعة والكون">☀️ الطبيعة والكون والأماكن</option>
+                    <option value="جسم الإنسان">👁️ جسم الإنسان والحواس</option>
+                    <option value="أفعال وصفات">⚡ أفعال وصفات</option>
+                    <option value="الضمائر والأدوات">🔗 الضمائر وحروف الجر والأدوات</option>
+                    <option value="الأسرة والمجتمع">🏠 الأسرة والمجتمع والحياة</option>
+                    <option value="الحيوانات والرموز">🦅 الحيوانات والرموز المقدسة</option>
+                    <option value="الأرقام والزمن">⏳ الأرقام والزمن</option>
+                    <option value="مفرداتي الخاصة">⭐ مفرداتي المضافة</option>
+                </select>
+                <button class="btn btn-gold" onclick="toggleCustomForm()">➕ إضافة مفردة</button>
+                <div style="display:flex; gap:6px;">
+                    <button class="btn" onclick="exportCustomLexicon()" title="تصدير مفرداتك كملف JSON">📤 تصدير</button>
+                    <label class="btn" style="cursor:pointer;" title="استيراد ملف JSON">
+                        📥 استيراد
+                        <input type="file" accept=".json" style="display:none;" onchange="importCustomLexicon(event)">
+                    </label>
+                </div>
+            </div>
+
+            <!-- نموذج إضافة كلمة جديدة وحفظها محلياً -->
+            <div id="custom-entry-form" class="custom-entry-form">
+                <h4 style="color:var(--gold-bright); margin-bottom:10px;">✍️ إضافة كلمة أو تركيب جديد إلى قاموسك الشخصي</h4>
+                <div class="form-grid">
+                    <input type="text" id="new-hiero" class="input-field hiero" placeholder="الرموز الهيروغليفية (مثال: 𓄤𓆑𓂋)">
+                    <input type="text" id="new-translit" class="input-field" placeholder="النسخ الصوتي (مثال: nfr)">
+                    <input type="text" id="new-arabic" class="input-field" placeholder="المعنى بالعربية (مثال: جميل / طيب)">
+                    <input type="text" id="new-grammar" class="input-field" placeholder="الوظيفة النحوية (مثال: صفة / اسم)">
+                </div>
+                <div style="display:flex; gap:8px; justify-content:flex-end;">
+                    <button class="btn" onclick="toggleCustomForm()">إلغاء</button>
+                    <button class="btn btn-gold" onclick="saveCustomEntry()">💾 حفظ في القاموس</button>
+                </div>
+            </div>
+
+            <div id="dict-stats-text" style="font-size:0.84rem; color:var(--turquoise); font-weight:700;"></div>
+        </div>
+
+        <div id="dict-cards-container" class="dict-cards-grid"></div>
+    </section>
+
+    <!-- =================================================================
+         التبويب 3: معمل معالجة صور النقوش (Epigraphic Image Lab & Transcriber)
+         ================================================================= -->
+    <section id="tab-epigraphy" class="tab-panel">
+        <div class="epigraphy-grid">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📷 معالج صور النقوش والبرديات الأثرية</div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="btn btn-gold" onclick="startEpigraphyCamera()">📷 كاميرا</button>
+                        <button class="btn btn-teal" onclick="snapCameraFrame()">📸 التقاط</button>
+                        <label class="btn" style="cursor:pointer;">
+                            🖼️ رفع صورة
+                            <input type="file" accept="image/*" style="display:none;" onchange="loadEpigraphyUpload(event)">
+                        </label>
+                        <button class="btn" onclick="loadSampleStela()">🏛️ لوحة تجريبية</button>
+                    </div>
+                </div>
+
+                <div class="canvas-stage" id="canvas-stage">
+                    <video id="epigraphy-video" autoplay playsinline muted></video>
+                    <canvas id="epigraphy-canvas"></canvas>
+                </div>
+
+                <!-- فلاتر تحسين وضوح النقوش الغائرة -->
+                <div class="filters-panel">
+                    <div class="slider-group">
+                        <label>التباين (Contrast): <span id="val-contrast">120%</span></label>
+                        <input type="range" id="filter-contrast" min="50" max="250" value="120" oninput="applyEpigraphyFilters()">
+                    </div>
+                    <div class="slider-group">
+                        <label>السطوع (Brightness): <span id="val-brightness">105%</span></label>
+                        <input type="range" id="filter-brightness" min="50" max="200" value="105" oninput="applyEpigraphyFilters()">
+                    </div>
+                    <div class="slider-group">
+                        <label>إبراز النقش الغائر (B&W Grayscale): <span id="val-gray">0%</span></label>
+                        <input type="range" id="filter-gray" min="0" max="100" value="0" oninput="applyEpigraphyFilters()">
+                    </div>
+                    <div class="slider-group" style="justify-content:center; flex-direction:row; align-items:center; gap:8px;">
+                        <button class="btn" id="btn-invert" onclick="toggleInvertFilter()">🌗 عكس الألوان</button>
+                        <button class="btn" onclick="resetEpigraphyFilters()">↺ إعادة ضبط</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة التتبع والتفريغ التفاعلي فوق الصورة -->
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">📌 التفريغ التفاعلي للنقش (انقر على الصورة)</div>
+                    <button class="btn" onclick="clearEpigraphyPins()">🗑️ مسح العلامات</button>
+                </div>
+
+                <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:10px;">
+                    1. ارفع صورة نقش أو التقطها بالكاميرا أو حمّل اللوحة التجريبية.<br>
+                    2. انقر مباشرة فوق كل علامة على الصورة لوضع دبوس مرقّم وتحديد رمز جاردنر المطابق لها.
+                </p>
+
+                <!-- اختيار الرمز للدبوس النشط -->
+                <div style="display:flex; gap:8px; margin-bottom:12px;">
+                    <select id="pin-sign-selector" class="input-field" style="font-size:0.9rem;"></select>
+                    <button class="btn btn-gold" onclick="assignSignToLastPin()">ربط بالدبوس</button>
+                </div>
+
+                <div id="pins-list" class="pins-list"></div>
+
+                <div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(212,175,55,0.25);">
+                    <div style="font-size:0.8rem; color:var(--gold-bright); margin-bottom:4px;">النص المُفرّغ من الصورة:</div>
+                    <div id="transcribed-line" class="hiero" style="font-size:2rem; color:var(--gold-bright); min-height:42px; background:var(--bg-navy); padding:8px 12px; border-radius:10px;">—</div>
+                    <button class="btn btn-gold" style="width:100%; justify-content:center; margin-top:10px;" onclick="sendTranscriptionToAnalyzer()">
+                        🔬 إرسال النص المُفرّغ إلى المحلل اللغوي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================================================================
+         التبويب 4: وضع الاختبار والتدريب التفاعلي (Quiz Mode)
+         ================================================================= -->
+    <section id="tab-quiz" class="tab-panel">
+        <div class="quiz-container card">
+            <div class="card-header">
+                <div class="card-title">🎯 التدريب الأكاديمي التفاعلي</div>
+                <select id="quiz-mode-select" class="input-field" style="max-width:260px;" onchange="generateQuizQuestion()">
+                    <option value="phonetic">1. أكواد جاردنر والقيم الصوتية</option>
+                    <option value="translation">2. ترجمة الكلمات والتراكيب</option>
+                    <option value="classification">3. تصنيف العلامة (أحادية/ثنائية/ثلاثية/مخصص)</option>
+                </select>
+            </div>
+
+            <div class="quiz-stats-bar">
+                <div>النتيجة: <strong id="quiz-score" style="color:var(--gold-bright);">0</strong> / <span id="quiz-total">0</span></div>
+                <div>سلسلة الإجابات الصحيحة: <strong id="quiz-streak" style="color:var(--turquoise);">0 🔥</strong></div>
+            </div>
+
+            <div class="quiz-question-box">
+                <div id="quiz-category-hint" style="font-size:0.82rem; color:var(--turquoise); font-weight:700;"></div>
+                <div id="quiz-prompt-glyph" class="quiz-prompt-glyph hiero">𓋹</div>
+                <div id="quiz-prompt-text" style="font-size:1.05rem; font-weight:700; color:#fff;">ما هي القيمة الصوتية وكود جاردنر لهذه العلامة؟</div>
+            </div>
+
+            <div id="quiz-options" class="quiz-options-grid"></div>
+
+            <div id="quiz-feedback" style="margin-top:14px; text-align:center; font-weight:700; min-height:26px;"></div>
+
+            <div style="text-align:center; margin-top:12px;">
+                <button class="btn btn-gold" onclick="generateQuizQuestion()">السؤال التالي ⬅️</button>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="toast-msg">تمت العملية بنجاح</div>
+
+<script>
+/**
+ * ============================================================================
+ * 1. قاعدة بيانات جاردنر القياسية (Gardiner's Sign List) مع التصنيف الصوتي الدقيق
+ * ============================================================================
+ * الأنواع الصوتية:
+ * - 'أحادي الصوت' (Uniliteral - الأبجدية الـ 24)
+ * - 'ثنائي الصوت' (Biliteral)
+ * - 'ثلاثي الصوت' (Triliteral)
+ * - 'مخصص (Determinative)'
+ * - 'علامة رمزية (Ideogram)'
+ */
+const GARDINER_DATA = [
+    {
+        code: 'A', name: 'A: الرجل ومهنه',
+        signs: [
+            { g: '𓀀', c: 'A1', p: 'ỉ / مشير', t: 'مخصص (Determinative)', m: 'رجل جالس (مخصص للرجل / ضمير المتكلم أنا)' },
+            { g: '𓀁', c: 'A2', p: 'مخصص', t: 'مخصص (Determinative)', m: 'رجل يضع يده على فمه (الأكل، الشرب، الكلام، التفكير)' },
+            { g: '𓀃', c: 'A4', p: 'dwꜣ', t: 'مخصص (Determinative)', m: 'رجل يرفع يديه (العبادة، التمجيد، التوسل)' },
+            { g: '𓀄', c: 'A5', p: 'ỉmn', t: 'مخصص (Determinative)', m: 'رجل يختبئ خلف جدار (مختبئ / خفي)' },
+            { g: '𓀉', c: 'A9', p: 'kꜣt', t: 'مخصص (Determinative)', m: 'رجل يحمل سلة على رأسه (العمل والحمل)' },
+            { g: '𓀑', c: 'A17', p: 'ẖrd', t: 'علامة رمزية (Ideogram)', m: 'طفل جالس (طفل / صغير)' },
+            { g: '𓀓', c: 'A19', p: 'ỉꜣw', t: 'مخصص (Determinative)', m: 'شيخ يتكئ على عصا (الشيخوخة والكبر)' },
+            { g: '𓀕', c: 'A21', p: 'sr', t: 'علامة رمزية (Ideogram)', m: 'مسؤول نبيل يحمل عصا (نبيل / موظف)' },
+            { g: '𓀘', c: 'A24', p: 'nḫt', t: 'مخصص (Determinative)', m: 'رجل يضرب بعصا (القوة والجهد)' },
+            { g: '𓀜', c: 'A28', p: 'qꜣ', t: 'مخصص (Determinative)', m: 'رجل يرفع ذراعيه عالياً (العلو والفرح)' },
+            { g: '𓀨', c: 'A40', p: 'nṯr', t: 'مخصص (Determinative)', m: 'إله جالس ملتحٍ (مخصص للآلهة)' },
+            { g: '𓀩', c: 'A41', p: 'nsw', t: 'علامة رمزية (Ideogram)', m: 'ملك جالس بالتاج (ملك)' },
+            { g: '𓀲', c: 'A50', p: 'šps', t: 'مخصص (Determinative)', m: 'نبيل على كرسي (مبجل / شريف)' },
+            { g: '𓀵', c: 'A53', p: 'twt', t: 'مخصص (Determinative)', m: 'مومياء منتصبة (تمثال / هيئة)' }
+        ]
+    },
+    {
+        code: 'B', name: 'B: المرأة ومهنها',
+        signs: [
+            { g: '𓁐', c: 'B1', p: 'st', t: 'مخصص (Determinative)', m: 'امرأة جالسة (مخصص للمرأة والمؤنث)' },
+            { g: '𓁑', c: 'B2', p: 'ỉwr', t: 'مخصص (Determinative)', m: 'امرأة حامل (الحمل)' },
+            { g: '𓁒', c: 'B3', p: 'msỉ', t: 'مخصص (Determinative)', m: 'امرأة تلد (الولادة)' },
+            { g: '𓁖', c: 'B7', p: 'ḥmt-nsw', t: 'مخصص (Determinative)', m: 'ملكة جالسة' }
+        ]
+    },
+    {
+        code: 'C', name: 'C: المعبودات',
+        signs: [
+            { g: '𓁚', c: 'C1', p: 'Rꜥ', t: 'علامة رمزية (Ideogram)', m: 'الإله رع بقرص الشمس' },
+            { g: '𓁜', c: 'C3', p: 'Ḏḥwty', t: 'علامة رمزية (Ideogram)', m: 'تحوت برأس أبو منجل' },
+            { g: '𓁟', c: 'C6', p: 'Ỉnpw', t: 'علامة رمزية (Ideogram)', m: 'أنوبيس برأس ابن آوى' },
+            { g: '𓁣', c: 'C10', p: 'Mꜣꜥt', t: 'علامة رمزية (Ideogram)', m: 'ماعت بريشة الحق والعدل' },
+            { g: '𓁤', c: 'C11', p: 'ḥḥ', t: 'علامة رمزية (Ideogram)', m: 'إله الأبدية حح (مليون / أبدية)' },
+            { g: '𓁥', c: 'C12', p: 'Ỉmn', t: 'علامة رمزية (Ideogram)', m: 'آمون بريشتيه الطويلتين' }
+        ]
+    },
+    {
+        code: 'D', name: 'D: أعضاء جسم الإنسان',
+        signs: [
+            { g: '𓁶', c: 'D1', p: 'tp', t: 'ثنائي الصوت', m: 'رأس (قمة / رئيس / فوق)' },
+            { g: '𓁷', c: 'D2', p: 'ḥr', t: 'ثنائي الصوت', m: 'وجه (على / فوق / حورس)' },
+            { g: '𓁹', c: 'D4', p: 'ỉr', t: 'ثنائي الصوت', m: 'عين (يفعل / يصنع / عين)' },
+            { g: '𓁻', c: 'D6', p: 'mꜣꜣ', t: 'مخصص (Determinative)', m: 'عين مكحلة (يرى / يشاهد)' },
+            { g: '𓂀', c: 'D10', p: 'wḏꜣt', t: 'علامة رمزية (Ideogram)', m: 'عين حورس السليمة (ودجات)' },
+            { g: '𓂉', c: 'D19', p: 'fnḏ', t: 'مخصص (Determinative)', m: 'أنف (يشم / فرح)' },
+            { g: '𓂋', c: 'D21', p: 'r', t: 'أحادي الصوت', m: 'فم (حرف ر / نحو / فم)' },
+            { g: '𓂓', c: 'D28', p: 'kꜣ', t: 'ثنائي الصوت', m: 'ذراعان مرفوعان (كا / القرين الروحي)' },
+            { g: '𓂗', c: 'D34', p: 'ꜥḥꜣ', t: 'ثلاثي الصوت', m: 'ذراعان بدرع وسلاح (يحارب)' },
+            { g: '𓂘', c: 'D35', p: 'n / nn', t: 'مخصص (Determinative)', m: 'ذراعان ممدودتان (أداة نفي: لا / ليس)' },
+            { g: '𓂝', c: 'D36', p: 'ꜥ', t: 'أحادي الصوت', m: 'ساعد (حرف ع / يد)' },
+            { g: '𓂞', c: 'D37', p: 'dỉ', t: 'ثنائي الصوت', m: 'يد تعطي رغيفاً (يعطي / يمنح)' },
+            { g: '𓂧', c: 'D46', p: 'd', t: 'أحادي الصوت', m: 'كف اليد (حرف د)' },
+            { g: '𓂭', c: 'D50', p: 'ḏbꜥ', t: 'علامة رمزية (Ideogram)', m: 'إصبع (رقم 10,000)' },
+            { g: '𓂱', c: 'D54', p: 'ỉw / šm', t: 'مخصص (Determinative)', m: 'ساقان تمشيان (مخصص الحركة والمجيء)' },
+            { g: '𓂳', c: 'D56', p: 'rd', t: 'ثنائي الصوت', m: 'ساق (قدم / ساق)' },
+            { g: '𓂵', c: 'D58', p: 'b', t: 'أحادي الصوت', m: 'قدم (حرف ب)' },
+            { g: '𓂸', c: 'D60', p: 'wꜥb', t: 'ثلاثي الصوت', m: 'قدم يصب عليها ماء (طاهر / نقي)' }
+        ]
+    },
+    {
+        code: 'E', name: 'E: الثدييات',
+        signs: [
+            { g: '𓃀', c: 'E1', p: 'kꜣ', t: 'ثنائي الصوت', m: 'ثور' },
+            { g: '𓃍', c: 'E13', p: 'mỉw', t: 'علامة رمزية (Ideogram)', m: 'قط' },
+            { g: '𓃏', c: 'E15', p: 'Ỉnpw', t: 'علامة رمزية (Ideogram)', m: 'ابن آوى رابض (أنوبيس)' },
+            { g: '𓃑', c: 'E17', p: 'sꜣb', t: 'ثلاثي الصوت', m: 'ابن آوى واقف (قاضٍ / وجيه)' },
+            { g: '𓃖', c: 'E22', p: 'mꜣỉ', t: 'علامة رمزية (Ideogram)', m: 'أسد واقف' },
+            { g: '𓃗', c: 'E23', p: 'rw', t: 'ثنائي الصوت', m: 'أسد رابض (صوت ر / ل)' },
+            { g: '𓃚', c: 'E26', p: 'ꜣbw', t: 'علامة رمزية (Ideogram)', m: 'فيل (جزيرة إلفنتين)' },
+            { g: '𓃢', c: 'E34', p: 'wn', t: 'ثنائي الصوت', m: 'أرنب بري (يكون / يوجد)' }
+        ]
+    },
+    {
+        code: 'F', name: 'F: أجزاء الثدييات',
+        signs: [
+            { g: '𓃾', c: 'F1', p: 'ỉḥ', t: 'علامة رمزية (Ideogram)', m: 'رأس ثور (ماشية / قربان)' },
+            { g: '𓄀', c: 'F4', p: 'ḥꜣt', t: 'ثلاثي الصوت', m: 'مقدمة أسد (مقدمة / أوائل)' },
+            { g: '𓄈', c: 'F12', p: 'wsr', t: 'ثلاثي الصوت', m: 'رأس وعنق ابن آوى (قوي / نافذ)' },
+            { g: '𓄉', c: 'F13', p: 'wp', t: 'ثنائي الصوت', m: 'قرنا ثور (يفتح / بداية)' },
+            { g: '𓄐', c: 'F20', p: 'ns', t: 'ثنائي الصوت', m: 'لسان (لسان / لغة)' },
+            { g: '𓄑', c: 'F21', p: 'msḏr', t: 'ثلاثي الصوت', m: 'أذن ثور (يسمع / أذن)' },
+            { g: '𓄒', c: 'F22', p: 'pḥ', t: 'ثنائي الصوت', m: 'مؤخرة أسد (يصل / نهاية)' },
+            { g: '𓄓', c: 'F23', p: 'ḫpš', t: 'ثلاثي الصوت', m: 'فخذ ثور (ذراع قوية / سيف)' },
+            { g: '𓄕', c: 'F25', p: 'wḥm', t: 'ثلاثي الصوت', m: 'ساق وحافر ثور (يكرر / يعيد)' },
+            { g: '𓄖', c: 'F26', p: 'ẖn', t: 'ثنائي الصوت', m: 'جلد ماعز (داخل)' },
+            { g: '𓄛', c: 'F31', p: 'ms', t: 'ثنائي الصوت', m: 'ثلاثة جلود ثعالب (يلد)' },
+            { g: '𓄜', c: 'F32', p: 'ẖ', t: 'أحادي الصوت', m: 'بطن حيوان وذيل (حرف خـ المرققة)' },
+            { g: '𓄞', c: 'F34', p: 'ỉb', t: 'ثنائي الصوت', m: 'قلب (القلب / العقل)' },
+            { g: '𓄤', c: 'F35', p: 'nfr', t: 'ثلاثي الصوت', m: 'قلب وقصبة هوائية (جميل / طيب / كامل)' }
+        ]
+    },
+    {
+        code: 'G', name: 'G: الطيور',
+        signs: [
+            { g: '𓄿', c: 'G1', p: 'ꜣ', t: 'أحادي الصوت', m: 'عقاب مصري (همزة / ألف ممدودة ȝ)' },
+            { g: '𓅃', c: 'G5', p: 'Ḥr', t: 'علامة رمزية (Ideogram)', m: 'صقر حورس' },
+            { g: '𓅌', c: 'G14', p: 'mwt', t: 'ثلاثي الصوت', m: 'نسر (أم / الإلهة موت)' },
+            { g: '𓅐', c: 'G17', p: 'm', t: 'أحادي الصوت', m: 'بومة (حرف م / حرف جر: في، من)' },
+            { g: '𓅘', c: 'G25', p: 'ꜣḫ', t: 'ثنائي الصوت', m: 'أبو منجل المتوج (روح مضيئة / نافع)' },
+            { g: '𓅙', c: 'G26', p: 'Ḏḥwty', t: 'علامة رمزية (Ideogram)', m: 'أبو منجل المقدس (تحوت)' },
+            { g: '𓅛', c: 'G28', p: 'gm', t: 'ثنائي الصوت', m: 'أبو منجل الأسود (يجد / يكتشف)' },
+            { g: '𓅜', c: 'G29', p: 'bꜣ', t: 'ثنائي الصوت', m: 'طائر اللقلق (با / الروح)' },
+            { g: '𓅢', c: 'G35', p: 'ꜥq', t: 'ثنائي الصوت', m: 'غراب الماء (يدخل)' },
+            { g: '𓅣', c: 'G36', p: 'wr', t: 'ثنائي الصوت', m: 'سنونو (عظيم / كبير)' },
+            { g: '𓅤', c: 'G37', p: 'nḏs', t: 'مخصص (Determinative)', m: 'عصفور صغير (مخصص الصغر والضعف والشر)' },
+            { g: '𓅦', c: 'G39', p: 'sꜣ', t: 'ثنائي الصوت', m: 'بطة (ابن)' },
+            { g: '𓅧', c: 'G40', p: 'pꜣ', t: 'ثنائي الصوت', m: 'بطة تطير (يطير / اسم إشارة: هذا)' },
+            { g: '𓅪', c: 'G43', p: 'w', t: 'أحادي الصوت', m: 'فرخ السمان (حرف و)' }
+        ]
+    },
+    {
+        code: 'H', name: 'H: أجزاء الطيور',
+        signs: [
+            { g: '𓅰', c: 'H1', p: 'ꜣpd', t: 'مخصص (Determinative)', m: 'رأس بطة (طائر / دواجن)' },
+            { g: '𓅴', c: 'H5', p: 'ḏnḥ', t: 'مخصص (Determinative)', m: 'جناح (جناح / يطير)' },
+            { g: '𓅵', c: 'H6', p: 'šw / mꜣꜥt', t: 'ثنائي الصوت', m: 'ريشة (شو / ماعت / حق)' },
+            { g: '𓅷', c: 'H8', p: 'swḥt', t: 'مخصص (Determinative)', m: 'بيضة (مخصص النسب والمؤنث)' }
+        ]
+    },
+    {
+        code: 'I', name: 'I: البرمائيات والزواحف',
+        signs: [
+            { g: '𓆈', c: 'I1', p: 'ꜥšꜣ', t: 'ثلاثي الصوت', m: 'سحلية (كثير / متعدد)' },
+            { g: '𓆊', c: 'I3', p: 'mzḥ / Sbk', t: 'علامة رمزية (Ideogram)', m: 'تمساح (سوبك)' },
+            { g: '𓆍', c: 'I6', p: 'km', t: 'ثنائي الصوت', m: 'حرشفة تمساح (أسود / كيميت: مصر)' },
+            { g: '𓆏', c: 'I8', p: 'ḥfn', t: 'علامة رمزية (Ideogram)', m: 'أبو ذنيبة (100,000)' },
+            { g: '𓆐', c: 'I9', p: 'f', t: 'أحادي الصوت', m: 'أفعى مقرنة (حرف ف / ضمير الغائب: هو، ـه)' },
+            { g: '𓆑', c: 'I10', p: 'ḏ', t: 'أحادي الصوت', m: 'كوبرا (حرف جـ المعطشة / يتحدث)' },
+            { g: '𓆓', c: 'I12', p: 'ỉꜥrt', t: 'مخصص (Determinative)', m: 'كوبرا منتصبة (الصل الملكي / إلهة)' }
+        ]
+    },
+    {
+        code: 'K', name: 'K: الأسماك',
+        signs: [
+            { g: '𓆛', c: 'K1', p: 'ỉn', t: 'ثنائي الصوت', m: 'سمكة البلطي (يجلب / سمكة)' },
+            { g: '𓆝', c: 'K3', p: 'ꜥḏ', t: 'ثنائي الصوت', m: 'سمكة (حاكم إقليم / سليم)' },
+            { g: '𓆞', c: 'K4', p: 'ẖꜣ', t: 'ثنائي الصوت', m: 'سمكة القنومة (جثة / روح)' }
+        ]
+    },
+    {
+        code: 'L', name: 'L: اللافقاريات',
+        signs: [
+            { g: '𓆣', c: 'L1', p: 'ḫpr', t: 'ثلاثي الصوت', m: 'جعران (يصبح / يتحول / يوجد)' },
+            { g: '𓆤', c: 'L2', p: 'bỉt', t: 'علامة رمزية (Ideogram)', m: 'نحلة (ملك مصر السفلى / عسل)' },
+            { g: '𓆧', c: 'L7', p: 'Srqt', t: 'علامة رمزية (Ideogram)', m: 'عقرب (الإلهة سرقت)' }
+        ]
+    },
+    {
+        code: 'M', name: 'M: الأشجار والنباتات',
+        signs: [
+            { g: '𓆭', c: 'M1', p: 'ỉꜣm', t: 'مخصص (Determinative)', m: 'شجرة (مخصص الأشجار)' },
+            { g: '𓆯', c: 'M3', p: 'ḫt', t: 'ثنائي الصوت', m: 'غصن شجرة (خشب)' },
+            { g: '𓆰', c: 'M4', p: 'rnp', t: 'ثلاثي الصوت', m: 'سعف نخيل (سنة / شباب)' },
+            { g: '𓆳', c: 'M8', p: 'šꜣ', t: 'ثنائي الصوت', m: 'بركة لوتس (موسم الفيضان / حقل)' },
+            { g: '𓆶', c: 'M12', p: 'ḫꜣ', t: 'ثنائي الصوت', m: 'نبات اللوتس (رقم 1,000)' },
+            { g: '𓆷', c: 'M13', p: 'wꜣḏ', t: 'ثلاثي الصوت', m: 'ساق البردي (أخضر / مزدهر)' },
+            { g: '𓆹', c: 'M16', p: 'ḥꜣ', t: 'ثنائي الصوت', m: 'أجمة بردي (الدلتا / الشمال)' },
+            { g: '𓇋', c: 'M17', p: 'ỉ', t: 'أحادي الصوت', m: 'ورقة قصب (حرف ي / أ)' },
+            { g: '𓇌', c: 'M17a', p: 'y', t: 'أحادي الصوت', m: 'ورقتا قصب (ياء مزدوجة)' },
+            { g: '𓇍', c: 'M18', p: 'ỉỉ', t: 'ثنائي الصوت', m: 'ورقة قصب وساقان (يأتي / يحضر)' },
+            { g: '𓇓', c: 'M23', p: 'sw / nsw', t: 'ثنائي الصوت', m: 'نبات السعد الجنوبي (ملك مصر العليا)' },
+            { g: '𓇖', c: 'M26', p: 'šmꜥ', t: 'ثلاثي الصوت', m: 'زنبق الجنوب (صعيد مصر)' },
+            { g: '𓇙', c: 'M29', p: 'nḏm', t: 'ثلاثي الصوت', m: 'قرن خروب (حلو / لطيف)' },
+            { g: '𓇝', c: 'M33', p: 'ỉt', t: 'مخصص (Determinative)', m: 'حبوب شعير (قمح / حبوب)' }
+        ]
+    },
+    {
+        code: 'N', name: 'N: السماء والأرض والماء',
+        signs: [
+            { g: '𓇯', c: 'N1', p: 'pt', t: 'علامة رمزية (Ideogram)', m: 'سماء (سماء / فوق)' },
+            { g: '𓇰', c: 'N2', p: 'grḥ', t: 'مخصص (Determinative)', m: 'سماء يتدلى منها صولجان (ليل / ظلام)' },
+            { g: '𓇳', c: 'N5', p: 'rꜥ / hrw', t: 'علامة رمزية (Ideogram)', m: 'قرص الشمس (رع / يوم / زمن)' },
+            { g: '𓇶', c: 'N8', p: 'wbn / ꜣḫw', t: 'مخصص (Determinative)', m: 'أشعة الشمس (يشرق / يتألق)' },
+            { g: '𓇹', c: 'N11', p: 'ỉꜥḥ / ꜣbd', t: 'علامة رمزية (Ideogram)', m: 'هلال القمر (قمر / شهر)' },
+            { g: '𓇼', c: 'N14', p: 'sbꜣ / dwꜣ', t: 'ثلاثي الصوت', m: 'نجمة (نجم / صباح / يعبد)' },
+            { g: '𓇾', c: 'N16', p: 'tꜣ', t: 'ثنائي الصوت', m: 'شريط أرض (أرض / وطن)' },
+            { g: '𓈇', c: 'N25', p: 'ḫꜣst', t: 'مخصص (Determinative)', m: 'تلال صحراوية (صحراء / أرض أجنبية)' },
+            { g: '𓈈', c: 'N26', p: 'ḏw', t: 'ثنائي الصوت', m: 'جبل' },
+            { g: '𓈉', c: 'N27', p: 'ꜣḫt', t: 'علامة رمزية (Ideogram)', m: 'شمس بين جبلين (الأفق)' },
+            { g: '𓈊', c: 'N28', p: 'ḫꜥ', t: 'ثنائي الصوت', m: 'تل تشرق منه الشمس (يتوج / يظهر)' },
+            { g: '𓈋', c: 'N29', p: 'q', t: 'أحادي الصوت', m: 'منحدر رملي (حرف ق)' },
+            { g: '𓈍', c: 'N31', p: 'wꜣt', t: 'مخصص (Determinative)', m: 'طريق محفوف بالشجيرات (طريق)' },
+            { g: '𓈖', c: 'N35', p: 'n', t: 'أحادي الصوت', m: 'موجة ماء (حرف ن / حرف جر: لـ، إلى)' },
+            { g: '𓈗', c: 'N35a', p: 'mw', t: 'ثنائي الصوت', m: 'ثلاث موجات ماء (ماء / سوائل)' },
+            { g: '𓈘', c: 'N36', p: 'mr', t: 'ثنائي الصوت', m: 'قناة مائية' },
+            { g: '𓈙', c: 'N37', p: 'š', t: 'أحادي الصوت', m: 'حوض ماء (حرف ش / بحيرة)' },
+            { g: '𓈝', c: 'N41', p: 'ḥmt', t: 'ثنائي الصوت', m: 'بئر ماء (امرأة / زوجة)' }
+        ]
+    },
+    {
+        code: 'O', name: 'O: المباني والآثار',
+        signs: [
+            { g: '𓉐', c: 'O1', p: 'pr', t: 'ثنائي الصوت', m: 'مخطط منزل (بيت / معبد)' },
+            { g: '𓉒', c: 'O4', p: 'h', t: 'أحادي الصوت', m: 'فناء مستطيل (حرف هـ)' },
+            { g: '𓉔', c: 'O6', p: 'ḥwt', t: 'علامة رمزية (Ideogram)', m: 'معبد / قصر كبير' },
+            { g: '𓉥', c: 'O24', p: 'mr', t: 'مخصص (Determinative)', m: 'هرم' },
+            { g: '𓉦', c: 'O25', p: 'tḫn', t: 'مخصص (Determinative)', m: 'مسلة' },
+            { g: '𓉩', c: 'O29', p: 'ꜥꜣ', t: 'ثنائي الصوت', m: 'عمود خشبي (عظيم / كبير)' },
+            { g: '𓉭', c: 'O34', p: 'z / s', t: 'أحادي الصوت', m: 'مزلاج باب (حرف ز / س)' },
+            { g: '𓉯', c: 'O36', p: 'ỉnb', t: 'علامة رمزية (Ideogram)', m: 'سور محصن (جدار / مدينة منف)' },
+            { g: '𓉲', c: 'O39', p: 'ỉnr', t: 'مخصص (Determinative)', m: 'كتلة حجرية (حجر)' },
+            { g: '𓉻', c: 'O49', p: 'nỉwt', t: 'مخصص (Determinative)', m: 'تقاطع طرق (مخصص المدن والقرى)' },
+            { g: '𓉼', c: 'O50', p: 'sp', t: 'ثنائي الصوت', m: 'جرن درس القمح (مرة / مناسبة)' }
+        ]
+    },
+    {
+        code: 'P', name: 'P: السفن وأجزاؤها',
+        signs: [
+            { g: '𓊀', c: 'P1', p: 'dpt', t: 'مخصص (Determinative)', m: 'قارب نهري (سفينة / إبحار)' },
+            { g: '𓊄', c: 'P5', p: 'ṯꜣw', t: 'علامة رمزية (Ideogram)', m: 'شراع منتفخ (ريح / هواء / نسمة)' },
+            { g: '𓊅', c: 'P6', p: 'ꜥḥꜥ', t: 'ثلاثي الصوت', m: 'صاري سفينة (يقف / مدة)' },
+            { g: '𓊇', c: 'P8', p: 'ḫrw', t: 'ثلاثي الصوت', m: 'مجداف (صوت)' }
+        ]
+    },
+    {
+        code: 'Q', name: 'Q: الأثاث المنزلي والجنائزي',
+        signs: [
+            { g: '𓊨', c: 'Q1', p: 'st / ꜣst', t: 'ثنائي الصوت', m: 'عرش / مقعد (مكان / إيزيس / أوزيريس)' },
+            { g: '𓊪', c: 'Q3', p: 'p', t: 'أحادي الصوت', m: 'مقعد منسوج (حرف بـ الثقيلة P)' },
+            { g: '𓊭', c: 'Q6', p: 'qrsw', t: 'مخصص (Determinative)', m: 'تابوت' },
+            { g: '𓊮', c: 'Q7', p: 'ḫt / sḏt', t: 'مخصص (Determinative)', m: 'مبخرة مشتعلة (نار / حرارة)' }
+        ]
+    },
+    {
+        code: 'R', name: 'R: أثاث المعابد والرموز المقدسة',
+        signs: [
+            { g: '𓊵', c: 'R4', p: 'ḥtp', t: 'ثلاثي الصوت', m: 'مائدة قرابين (سلام / رضا / قربان)' },
+            { g: '𓊷', c: 'R7', p: 'snṯr', t: 'ثلاثي الصوت', m: 'إناء بخور (بخور / تقديس)' },
+            { g: '𓊹', c: 'R8', p: 'nṯr', t: 'ثلاثي الصوت', m: 'راية معبد مقدسة (إله / رب)' },
+            { g: '𓊼', c: 'R11', p: 'ḏd', t: 'ثنائي الصوت', m: 'عمود الجد (استقرار / ثبات)' },
+            { g: '𓊿', c: 'R14', p: 'ỉmnt', t: 'علامة رمزية (Ideogram)', m: 'ريشة الغرب (الغرب / عالم الموتى)' },
+            { g: '𓋀', c: 'R15', p: 'ỉꜣbt', t: 'علامة رمزية (Ideogram)', m: 'رمز الشرق (الشرق)' }
+        ]
+    },
+    {
+        code: 'S', name: 'S: التيجان والملابس والصولجانات',
+        signs: [
+            { g: '𓋑', c: 'S1', p: 'ḥḏt', t: 'علامة رمزية (Ideogram)', m: 'التاج الأبيض لمصر العليا' },
+            { g: '𓋓', c: 'S3', p: 'dšrt', t: 'علامة رمزية (Ideogram)', m: 'التاج الأحمر لمصر السفلى' },
+            { g: '𓋕', c: 'S5', p: 'sḫmty', t: 'علامة رمزية (Ideogram)', m: 'التاج المزدوج لمصر الموحدة' },
+            { g: '𓋜', c: 'S12', p: 'nbw', t: 'ثلاثي الصوت', m: 'قلادة ذهبية (ذهب)' },
+            { g: '𓋤', c: 'S20', p: 'ḫtm', t: 'ثلاثي الصوت', m: 'ختم أسطواني (يختم / قلعة)' },
+            { g: '𓋭', c: 'S29', p: 's', t: 'أحادي الصوت', m: 'قماش مطوي (حرف س)' },
+            { g: '𓋹', c: 'S34', p: 'ꜥnḫ', t: 'ثلاثي الصوت', m: 'مفتاح الحياة (عنخ / حياة / يعيش)' },
+            { g: '𓋷', c: 'S38', p: 'ḥqꜣ', t: 'ثلاثي الصوت', m: 'صولجان الراعي (حاكم / يحكم)' },
+            { g: '𓌀', c: 'S40', p: 'wꜣs', t: 'ثلاثي الصوت', m: 'صولجان واس (سلطة / سيادة)' },
+            { g: '𓌂', c: 'S42', p: 'sḫm / ḫrp', t: 'ثلاثي الصوت', m: 'صولجان سخم (قوة / يتحكم)' },
+            { g: '𓌃', c: 'S43', p: 'mdw', t: 'ثلاثي الصوت', m: 'عصا المشي (كلام / كلمة)' }
+        ]
+    },
+    {
+        code: 'T', name: 'T: الحرب والصيد',
+        signs: [
+            { g: '𓌉', c: 'T3', p: 'ḥḏ', t: 'ثنائي الصوت', m: 'مقمعة بيضاء (أبيض / فضة / نور)' },
+            { g: '𓌒', c: 'T12', p: 'rwd', t: 'ثلاثي الصوت', m: 'وتر قوس (قوي / صلب)' },
+            { g: '𓌘', c: 'T18', p: 'šms', t: 'ثلاثي الصوت', m: 'عصا التابع (يتبع / يخدم)' },
+            { g: '𓌛', c: 'T21', p: 'wꜥ', t: 'ثنائي الصوت', m: 'حربة صيد (واحد / وحيد)' },
+            { g: '𓌜', c: 'T22', p: 'sn', t: 'ثنائي الصوت', m: 'رأس سهم (أخ / اثنان)' },
+            { g: '𓌢', c: 'T28', p: 'ẖr', t: 'ثنائي الصوت', m: 'كتلة جزارة (تحت / حامل)' },
+            { g: '𓌤', c: 'T30', p: 'ds', t: 'مخصص (Determinative)', m: 'سكين (يقطع / حاد)' }
+        ]
+    },
+    {
+        code: 'U', name: 'U: الزراعة والحرف',
+        signs: [
+            { g: '𓌫', c: 'U1', p: 'mꜣ', t: 'ثنائي الصوت', m: 'منجل (يرى / حق)' },
+            { g: '𓌰', c: 'U6', p: 'mr', t: 'ثنائي الصوت', m: 'فأس زراعي (يحب / قناة)' },
+            { g: '𓌹', c: 'U15', p: 'tm', t: 'ثنائي الصوت', m: 'زلاجة (كامل / تام)' },
+            { g: '𓌿', c: 'U21', p: 'stp', t: 'ثلاثي الصوت', m: 'قدوم يقطع خشباً (يختار / المختار)' },
+            { g: '𓍆', c: 'U28', p: 'ḏꜣ', t: 'ثنائي الصوت', m: 'مثقاب إشعال النار (يعبر / ازدهار)' },
+            { g: '𓍎', c: 'U36', p: 'ḥm', t: 'ثنائي الصوت', m: 'مضرب غسيل (خادم / جلالة الملك)' },
+            { g: '𓍐', c: 'U38', p: 'mḫꜣt', t: 'علامة رمزية (Ideogram)', m: 'ميزان العدالة' }
+        ]
+    },
+    {
+        code: 'V', name: 'V: الحبال والسلال',
+        signs: [
+            { g: '𓍒', c: 'V1', p: 'šn / št', t: 'علامة رمزية (Ideogram)', m: 'لفة حبل (رقم 100)' },
+            { g: '𓍛', c: 'V10', p: 'šnw', t: 'مخصص (Determinative)', m: 'خرطوش ملكي بيضاوي' },
+            { g: '𓍞', c: 'V13', p: 'ṯ', t: 'أحادي الصوت', m: 'عقال ماشية (حرف ث / تش)' },
+            { g: '𓍡', c: 'V16', p: 'zꜣ', t: 'ثنائي الصوت', m: 'حبل معقود (حماية / تعويذة)' },
+            { g: '𓍥', c: 'V20', p: 'mḏ', t: 'علامة رمزية (Ideogram)', m: 'قيد (رقم 10)' },
+            { g: '𓍩', c: 'V24', p: 'wḏ', t: 'ثنائي الصوت', m: 'بكرة خيط (يأمر / مرسوم)' },
+            { g: '𓍭', c: 'V28', p: 'ḥ', t: 'أحادي الصوت', m: 'فتيلة مجدولة (حرف ح)' },
+            { g: '𓍯', c: 'V30', p: 'nb', t: 'ثنائي الصوت', m: 'سلة (كل / جميع / سيد)' },
+            { g: '𓍰', c: 'V31', p: 'k', t: 'أحادي الصوت', m: 'سلة بمقبض (حرف ك / ضمير المخاطب: ـك)' }
+        ]
+    },
+    {
+        code: 'W', name: 'W: الأواني الحجرية والفخارية',
+        signs: [
+            { g: '𓍻', c: 'W3', p: 'ḥb', t: 'ثنائي الصوت', m: 'حوض مرمر (عيد / احتفال)' },
+            { g: '𓎄', c: 'W11', p: 'g', t: 'أحادي الصوت', m: 'حامل إناء (حرف جـ غير معطشة G)' },
+            { g: '𓎇', c: 'W14', p: 'ḥs', t: 'ثنائي الصوت', m: 'إبريق ماء (يمدح / يبارك)' },
+            { g: '𓎌', c: 'W19', p: 'mỉ', t: 'ثنائي الصوت', m: 'إناء حليب في شبكة (مثل / كـ)' },
+            { g: '𓎏', c: 'W22', p: 'ḥnqt', t: 'علامة رمزية (Ideogram)', m: 'جرة مشروب الشعير (قربان)' },
+            { g: '𓎑', c: 'W24', p: 'nw', t: 'ثنائي الصوت', m: 'إناء كروي (نو / مياه الأزل)' }
+        ]
+    },
+    {
+        code: 'X', name: 'X: الخبز والكعك',
+        signs: [
+            { g: '𓏏', c: 'X1', p: 't', t: 'أحادي الصوت', m: 'رغيف خبز (حرف ت / علامة التأنيث)' },
+            { g: '𓏐', c: 'X2', p: 't', t: 'مخصص (Determinative)', m: 'رغيف طويل (خبز / طعام)' },
+            { g: '𓏖', c: 'X8', p: 'dỉ / rdỉ', t: 'ثنائي الصوت', m: 'رغيف مخروطي (يعطي / يهب)' }
+        ]
+    },
+    {
+        code: 'Y', name: 'Y: الكتابة والألعاب والموسيقى',
+        signs: [
+            { g: '𓏛', c: 'Y1', p: 'mḏꜣt', t: 'مخصص (Determinative)', m: 'لفافة بردي مختومة (مخصص الكتابة والمعرفة والأفكار المجردة)' },
+            { g: '𓏝', c: 'Y3', p: 'sš', t: 'ثنائي الصوت', m: 'أدوات الكاتب (يكتب / كاتب)' },
+            { g: '𓏟', c: 'Y5', p: 'mn', t: 'ثنائي الصوت', m: 'رقعة لعبة السنت (يثبت / آمون)' },
+            { g: '𓏡', c: 'Y7', p: 'bỉnt', t: 'علامة رمزية (Ideogram)', m: 'قيثارة (موسيقى)' }
+        ]
+    },
+    {
+        code: 'Z', name: 'Z: الخطوط والأشكال الهندسية',
+        signs: [
+            { g: '𓏤', c: 'Z1', p: 'wꜥ', t: 'مخصص (Determinative)', m: 'شرطة مفردة (واحد / تدل على أن الرمز مقصود لذاته)' },
+            { g: '𓏥', c: 'Z2', p: 'جمع', t: 'مخصص (Determinative)', m: 'ثلاث شرطات (علامة الجمع)' },
+            { g: '𓏧', c: 'Z4', p: 'y', t: 'أحادي الصوت', m: 'شرطتان مائلتان (علامة المثنى / ي)' },
+            { g: '𓏪', c: 'Z7', p: 'w', t: 'أحادي الصوت', m: 'لفافة (حرف و)' }
+        ]
+    },
+    {
+        code: 'Aa', name: 'Aa: علامات غير مصنفة',
+        signs: [
+            { g: '𓐍', c: 'Aa1', p: 'ḫ', t: 'أحادي الصوت', m: 'غربال / مشيمة (حرف خـ)' },
+            { g: '𓐒', c: 'Aa8', p: 'qn', t: 'ثنائي الصوت', m: 'قناة ري (شجاع / يكمل)' },
+            { g: '𓐕', c: 'Aa11', p: 'mꜣꜥ', t: 'ثلاثي الصوت', m: 'منصة (حقيقي / عادل)' },
+            { g: '𓐣', c: 'Aa28', p: 'qd', t: 'ثنائي الصوت', m: 'مسطر البناء (يبني / شكل)' }
+        ]
+    }
+];
+
+// فهرس سريع للعلامات
+const SIGN_LOOKUP = new Map();
+const ALL_SIGNS = [];
+GARDINER_DATA.forEach(cat => {
+    cat.signs.forEach(s => {
+        const enriched = { ...s, catCode: cat.code, catName: cat.name };
+        SIGN_LOOKUP.set(s.g, enriched);
+        ALL_SIGNS.push(enriched);
+    });
+});
+
+/**
+ * ============================================================================
+ * 2. القاموس الأكاديمي الشامل (+240 كلمة وجملة مصرية قديمة موثقة)
+ * ============================================================================
+ */
+const BASE_DICTIONARY = [
+    // --- آلهة وملوك وألقاب (35) ---
+    { h: '𓉐𓉻', tr: 'pr-ꜥꜣ', ar: 'فرعون (البيت العظيم)', gr: 'اسم مركب / لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓇓𓏏𓈖', tr: 'nsw', ar: 'ملك مصر العليا', gr: 'اسم / لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓆤𓏏', tr: 'bỉty', ar: 'ملك مصر السفلى', gr: 'اسم / لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓇓𓏏𓆤𓏏', tr: 'nsw-bỉty', ar: 'ملك مصر العليا والسفلى (اللقب التتويجي)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓅭𓇳', tr: 'sꜣ-Rꜥ', ar: 'ابن رع (اللقب الشخصي للملك)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓎟𓇾𓇾', tr: 'nb-tꜣwy', ar: 'سيد الأرضين (مصر العليا والسفلى)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓎟𓈍𓏥', tr: 'nb-ḫꜥw', ar: 'سيد التيجان والمظاهر', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓊹𓄤', tr: 'nṯr-nfr', ar: 'الإله الطيب / الكامل (لقب للملك الحي)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓊹𓉻', tr: 'nṯr-ꜥꜣ', ar: 'الإله العظيم', gr: 'اسم + صفة', cat: 'آلهة وملوك' },
+    { h: '𓊹', tr: 'nṯr', ar: 'إله / معبود', gr: 'اسم مذكر', cat: 'آلهة وملوك' },
+    { h: '𓊹𓏏', tr: 'nṯrt', ar: 'إلهة / معبودة', gr: 'اسم مؤنث', cat: 'آلهة وملوك' },
+    { h: '𓇋𓏠𓈖', tr: 'Ỉmn', ar: 'آمون (الخفي)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓇋𓏠𓈖𓇳', tr: 'Ỉmn-Rꜥ', ar: 'آمون رع (ملك الآلهة)', gr: 'اسم علم مركب', cat: 'آلهة وملوك' },
+    { h: '𓇳𓏤', tr: 'Rꜥ', ar: 'رع (إله الشمس)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓊨𓁹', tr: 'Wsỉr', ar: 'أوزيريس (رب العالم الآخر)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓊨𓏏𓆇', tr: 'Ꜣst', ar: 'إيزيس (سيدة السحر والأمومة)', gr: 'اسم علم (إلهة)', cat: 'آلهة وملوك' },
+    { h: '𓅃', tr: 'Ḥr', ar: 'حورس (الصقر الملكي)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓃏', tr: 'Ỉnpw', ar: 'أنوبيس (حارس الجبانة)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓅙', tr: 'Ḏḥwty', ar: 'تحوت (إله الحكمة والكتابة)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓁣', tr: 'Mꜣꜥt', ar: 'ماعت (الحق والعدل والنظام الكوني)', gr: 'اسم علم / مفهوم', cat: 'آلهة وملوك' },
+    { h: '𓉔𓏏𓅃', tr: 'Ḥwt-Ḥr', ar: 'حتحور (سيدة الفرح والموسيقى)', gr: 'اسم علم (إلهة)', cat: 'آلهة وملوك' },
+    { h: '𓊪𓏏𓍭', tr: 'Ptḥ', ar: 'بتاح (خالق الفنون)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓋭𓐍𓅐𓏏', tr: 'Sḫmt', ar: 'سخمت (القوية)', gr: 'اسم علم (إلهة)', cat: 'آلهة وملوك' },
+    { h: '𓆊', tr: 'Sbk', ar: 'سوبك (إله الفيوم والتمساح)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓆣𓂋𓇋', tr: 'Ḫprỉ', ar: 'خبري (شمس الصباح والبعث)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓇋𓏏𓈖𓇳', tr: 'Ỉtn', ar: 'آتون (قرص الشمس)', gr: 'اسم علم (إله)', cat: 'آلهة وملوك' },
+    { h: '𓈝𓏏𓇓', tr: 'ḥmt-nsw', ar: 'الزوجة الملكية (الملكة)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓅦𓇓', tr: 'sꜣ-nsw', ar: 'ابن الملك (الأمير)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓅦𓏏𓇓', tr: 'sꜣt-nsw', ar: 'ابنة الملك (الأميرة)', gr: 'لقب ملكي', cat: 'آلهة وملوك' },
+    { h: '𓋷𓈖', tr: 'ḥqꜣ', ar: 'حاكم / أمير', gr: 'اسم مذكر', cat: 'آلهة وملوك' },
+    { h: '𓍞𓏏𓅂', tr: 'ṯꜣty', ar: 'الوزير (رئيس الإدارة)', gr: 'لقب إداري', cat: 'آلهة وملوك' },
+    { h: '𓍎𓏤', tr: 'ḥm', ar: 'جلالة (الذات الملكية) / خادم', gr: 'اسم / لقب', cat: 'آلهة وملوك' },
+    { h: '𓎟', tr: 'nb', ar: 'سيد / رب / صاحب', gr: 'اسم / صفة', cat: 'آلهة وملوك' },
+    { h: '𓎟𓏏', tr: 'nbt', ar: 'سيدة / ربة', gr: 'اسم مؤنث', cat: 'آلهة وملوك' },
+    { h: '𓀕', tr: 'sr', ar: 'نبيل / مسؤول كبير', gr: 'اسم مذكر', cat: 'آلهة وملوك' },
+
+    // --- صيغ وعبارات خالدة (30) ---
+    { h: '𓇓𓏏𓈖𓊵𓏏𓊪', tr: 'ḥtp-dỉ-nsw', ar: 'قربان يقدمه الملك (مطلع صيغة القرابين)', gr: 'صيغة دينية', cat: 'صيغ وعبارات' },
+    { h: '𓋹𓍑𓋴', tr: 'ꜥnḫ wḏꜣ snb', ar: 'حياة وازدهار وصحة (دعاء يُتبع به اسم الملك)', gr: 'صيغة دعائية', cat: 'صيغ وعبارات' },
+    { h: '𓊵𓏏𓊪𓏤', tr: 'ḥtp', ar: 'سلام / سكينة / رضا / قربان', gr: 'اسم / فعل', cat: 'صيغ وعبارات' },
+    { h: '𓅐𓊵𓏏𓊪', tr: 'm-ḥtp', ar: 'بسلام / في أمان', gr: 'شبه جملة', cat: 'صيغ وعبارات' },
+    { h: '𓇍𓇋𓂱 𓅐𓊵𓏏𓊪', tr: 'ỉỉ m-ḥtp', ar: 'أهلاً بك / جئت بسلام', gr: 'جملة تحية', cat: 'صيغ وعبارات' },
+    { h: '𓂞𓋹', tr: 'dỉ ꜥnḫ', ar: 'معطي الحياة / المُنعَم عليه بالحياة', gr: 'صيغة ملكية', cat: 'صيغ وعبارات' },
+    { h: '𓋹𓆑𓏏', tr: 'ꜥnḫ ḏt', ar: 'حي إلى الأبد', gr: 'صيغة دعائية', cat: 'صيغ وعبارات' },
+    { h: '𓇳𓍯', tr: 'rꜥ nb', ar: 'كل يوم / يومياً', gr: 'ظرف زمان', cat: 'صيغ وعبارات' },
+    { h: '𓇼𓄿𓀃', tr: 'dwꜣ', ar: 'شكراً / حمداً / تسبيحاً', gr: 'فعل / مصدر', cat: 'صيغ وعبارات' },
+    { h: '𓌰𓂋𓇌', tr: 'mry', ar: 'حب / محبوب', gr: 'اسم مفعول / مصدر', cat: 'صيغ وعبارات' },
+    { h: '𓌰𓂋𓇋𓇋𓇋𓏠𓈖', tr: 'mry-Ỉmn', ar: 'محبوب آمون', gr: 'لقب ملكي', cat: 'صيغ وعبارات' },
+    { h: '𓌰𓂋𓇋𓇋𓇳', tr: 'mry-Rꜥ', ar: 'محبوب رع', gr: 'لقب ملكي', cat: 'صيغ وعبارات' },
+    { h: '𓐕𓊇', tr: 'mꜣꜥ-ḫrw', ar: 'صادق الصوت (المُبرّأ في محكمة الآخرة)', gr: 'نعت جنائزي', cat: 'صيغ وعبارات' },
+    { h: '𓋹', tr: 'ꜥnḫ', ar: 'حياة / يعيش', gr: 'اسم / فعل', cat: 'صيغ وعبارات' },
+    { h: '𓌀', tr: 'wꜣs', ar: 'سلطة / سيادة / قوة', gr: 'اسم', cat: 'صيغ وعبارات' },
+    { h: '𓊼', tr: 'ḏd', ar: 'ثبات / استقرار / ديمومة', gr: 'اسم / فعل', cat: 'صيغ وعبارات' },
+    { h: '𓋹𓊼𓌀', tr: 'ꜥnḫ ḏd wꜣs', ar: 'حياة وثبات وسلطة', gr: 'صيغة مباركة', cat: 'صيغ وعبارات' },
+    { h: '𓂀', tr: 'wḏꜣt', ar: 'عين حورس (الحماية والكمال)', gr: 'رمز مقدس', cat: 'صيغ وعبارات' },
+    { h: '𓅜', tr: 'bꜣ', ar: 'الروح (با - العنصر الروحي المتحرك)', gr: 'اسم', cat: 'صيغ وعبارات' },
+    { h: '𓂓', tr: 'kꜣ', ar: 'القرين الروحي (كا - قوة الحياة)', gr: 'اسم', cat: 'صيغ وعبارات' },
+    { h: '𓅘', tr: 'ꜣḫ', ar: 'الروح النورانية المضيئة', gr: 'اسم / صفة', cat: 'صيغ وعبارات' },
+    { h: '𓆣', tr: 'ḫpr', ar: 'تحول / بعث / يصير', gr: 'فعل / اسم', cat: 'صيغ وعبارات' },
+    { h: '𓇼𓄿𓏏', tr: 'dwꜣt', ar: 'العالم الآخر (دوات)', gr: 'اسم مكان', cat: 'صيغ وعبارات' },
+    { h: '𓆳𓏏𓇋𓄿𓂋𓅪', tr: 'sḫt-ỉꜣrw', ar: 'حقول الإيارو (الجنة المصرية)', gr: 'اسم مكان', cat: 'صيغ وعبارات' },
+    { h: '𓍯𓍭𓇳𓍭', tr: 'nb nḥḥ', ar: 'سيد الأبدية', gr: 'لقب إلهي', cat: 'صيغ وعبارات' },
+    { h: '𓄞𓏤𓄤', tr: 'ỉb nfr', ar: 'قلب طيب / سعادة', gr: 'اسم + صفة', cat: 'صيغ وعبارات' },
+    { h: '𓂋𓈙𓅪𓏏', tr: 'ršwt', ar: 'فرح / بهجة / سرور', gr: 'اسم مؤنث', cat: 'صيغ وعبارات' },
+    { h: '𓊹𓌃𓏤', tr: 'mdw-nṯr', ar: 'كلام الآلهة (الكتابة الهيروغليفية)', gr: 'اسم مركب', cat: 'صيغ وعبارات' },
+    { h: '𓉐𓋹', tr: 'pr-ꜥnḫ', ar: 'بيت الحياة (الجامعة والمكتبة الملكية)', gr: 'اسم مؤسسة', cat: 'صيغ وعبارات' },
+    { h: '𓇋𓅪𓀀𓌰𓂋𓍰', tr: 'ỉw.ỉ mr.k', ar: 'أنا أحبك', gr: 'جملة فعلية', cat: 'صيغ وعبارات' },
+
+    // --- الطبيعة والكون والأماكن (35) ---
+    { h: '𓆍𓅐𓏏𓉻', tr: 'Kmt', ar: 'مصر (الأرض السوداء الخصبة)', gr: 'اسم علم (بلد)', cat: 'الطبيعة والكون' },
+    { h: '𓂧𓈙𓂋𓏏𓈇', tr: 'dšrt', ar: 'الصحراء (الأرض الحمراء)', gr: 'اسم مكان', cat: 'الطبيعة والكون' },
+    { h: '𓇳', tr: 'rꜥ / šw', ar: 'شمس / ضوء النهار', gr: 'اسم', cat: 'الطبيعة والكون' },
+    { h: '𓇹', tr: 'ỉꜥḥ', ar: 'قمر', gr: 'اسم', cat: 'الطبيعة والكون' },
+    { h: '𓇼𓏤', tr: 'sbꜣ', ar: 'نجم / كوكب', gr: 'اسم', cat: 'الطبيعة والكون' },
+    { h: '𓇯', tr: 'pt', ar: 'سماء', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓇾𓏤', tr: 'tꜣ', ar: 'أرض / وطن / عالم', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓈗', tr: 'mw', ar: 'ماء', gr: 'اسم جمع', cat: 'الطبيعة والكون' },
+    { h: '𓇋𓏏𓂋𓅪𓈗', tr: 'ỉtrw', ar: 'نهر النيل', gr: 'اسم علم (نهر)', cat: 'الطبيعة والكون' },
+    { h: '𓍭𓂝𓊪𓇋𓈗', tr: 'Ḥꜥpỉ', ar: 'فيضان النيل (حابي)', gr: 'اسم علم', cat: 'الطبيعة والكون' },
+    { h: '𓆷𓅣𓂋𓈗', tr: 'wꜣḏ-wr', ar: 'البحر (الأخضر العظيم)', gr: 'اسم مركب', cat: 'الطبيعة والكون' },
+    { h: '𓈉', tr: 'ꜣḫt', ar: 'أفق (موضع شروق الشمس وغروبها)', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓈈', tr: 'ḏw', ar: 'جبل', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓈇', tr: 'ḫꜣst', ar: 'صحراء / أرض جبلية أجنبية', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓊮', tr: 'ḫt', ar: 'نار / لهب', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓊄', tr: 'ṯꜣw', ar: 'ريح / هواء / نسمة', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓇰', tr: 'grḥ', ar: 'ليل / ظلام', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓇶', tr: 'wbn', ar: 'شروق / إشراق', gr: 'فعل / مصدر', cat: 'الطبيعة والكون' },
+    { h: '𓆭', tr: 'ỉꜣm', ar: 'شجرة', gr: 'اسم', cat: 'الطبيعة والكون' },
+    { h: '𓆷', tr: 'wꜣḏ', ar: 'نبات البردي', gr: 'اسم', cat: 'الطبيعة والكون' },
+    { h: '𓉲', tr: 'ỉnr', ar: 'حجر / صخرة', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓋜', tr: 'nbw', ar: 'ذهب', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓌉', tr: 'ḥḏ', ar: 'فضة', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓈍', tr: 'wꜣt', ar: 'طريق / درب / سبيل', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓉥', tr: 'mr', ar: 'هرم', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓉦', tr: 'tḫn', ar: 'مسلة', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓉔', tr: 'ḥwt', ar: 'معبد / قصر كبير', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓉯', tr: 'Ỉnb-ḥḏ', ar: 'منف (الجدار الأبيض - العاصمة القديمة)', gr: 'اسم مدينة', cat: 'الطبيعة والكون' },
+    { h: '𓉻', tr: 'nỉwt', ar: 'مدينة (طيبة / الأقصر)', gr: 'اسم مؤنث', cat: 'الطبيعة والكون' },
+    { h: '𓇖', tr: 'šmꜥw', ar: 'صعيد مصر (الجنوب)', gr: 'اسم مكان', cat: 'الطبيعة والكون' },
+    { h: '𓆹', tr: 'mḥw', ar: 'الوجه البحري / الدلتا (الشمال)', gr: 'اسم مكان', cat: 'الطبيعة والكون' },
+    { h: '𓊿', tr: 'ỉmnt', ar: 'الغرب', gr: 'اسم مكان', cat: 'الطبيعة والكون' },
+    { h: '𓋀', tr: 'ỉꜣbt', ar: 'الشرق', gr: 'اسم مكان', cat: 'الطبيعة والكون' },
+    { h: '𓈘', tr: 'mr', ar: 'قناة مائية', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+    { h: '𓈙', tr: 'š', ar: 'بحيرة / حوض ماء', gr: 'اسم مذكر', cat: 'الطبيعة والكون' },
+
+    // --- جسم الإنسان والحواس (25) ---
+    { h: '𓁶𓏤', tr: 'tp', ar: 'رأس', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓁷𓏤', tr: 'ḥr', ar: 'وجه', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓁹𓏤', tr: 'ỉrt', ar: 'عين', gr: 'اسم مؤنث', cat: 'جسم الإنسان' },
+    { h: '𓄑𓏤', tr: 'msḏr', ar: 'أذن', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂉', tr: 'fnḏ', ar: 'أنف', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂋𓏤', tr: 'r', ar: 'فم', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓄐', tr: 'ns', ar: 'لسان', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂝𓏤', tr: 'ꜥ', ar: 'ذراع / يد', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂧𓏤', tr: 'ḏrt', ar: 'كف اليد', gr: 'اسم مؤنث', cat: 'جسم الإنسان' },
+    { h: '𓂭', tr: 'ḏbꜥ', ar: 'إصبع', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓄞𓏤', tr: 'ỉb', ar: 'قلب / عقل / إرادة', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂳', tr: 'rd', ar: 'ساق / قدم', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂵', tr: 'bw', ar: 'قدم / موضع', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓋭𓈖𓆐', tr: 'snf', ar: 'دم', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂋𓈖', tr: 'rn', ar: 'اسم (أحد عناصر الإنسان الخمسة)', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓊇𓅪', tr: 'ḫrw', ar: 'صوت', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓁻', tr: 'mꜣꜣ', ar: 'يرى / يشاهد', gr: 'فعل متعدٍ', cat: 'جسم الإنسان' },
+    { h: '𓋭𓆑𓅐', tr: 'sḏm', ar: 'يسمع / يصغي / يطيع', gr: 'فعل متعدٍ', cat: 'جسم الإنسان' },
+    { h: '𓆑𓂧', tr: 'ḏd', ar: 'يقول / يتحدث', gr: 'فعل متعدٍ', cat: 'جسم الإنسان' },
+    { h: '𓄓', tr: 'ḫpš', ar: 'ذراع قوية / سيف مقوس', gr: 'اسم مذكر', cat: 'جسم الإنسان' },
+    { h: '𓂝𓈖𓐍', tr: 'ꜥnḫwy', ar: 'الأذنان', gr: 'اسم مثنى', cat: 'جسم الإنسان' },
+    { h: '𓁹𓁹', tr: 'ỉrty', ar: 'العينان', gr: 'اسم مثنى', cat: 'جسم الإنسان' },
+    { h: '𓂝𓂝', tr: 'ꜥwy', ar: 'الذراعان', gr: 'اسم مثنى', cat: 'جسم الإنسان' },
+    { h: '𓂳𓂳', tr: 'rdwy', ar: 'القدمان', gr: 'اسم مثنى', cat: 'جسم الإنسان' },
+    { h: '𓆣𓂋𓅪', tr: 'ḫprw', ar: 'هيئة / صورة / تحولات', gr: 'اسم جمع', cat: 'جسم الإنسان' },
+
+    // --- أفعال وصفات (40) ---
+    { h: '𓁹', tr: 'ỉr', ar: 'يفعل / يصنع / يعمل', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓂞', tr: 'dỉ / rdỉ', ar: 'يعطي / يمنح / يضع', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓇍𓇋𓂱', tr: 'ỉỉ', ar: 'يأتي / يحضر', gr: 'فعل لازم (حركة)', cat: 'أفعال وصفات' },
+    { h: '𓈙𓅐𓂱', tr: 'šm', ar: 'يذهب / يسير', gr: 'فعل لازم (حركة)', cat: 'أفعال وصفات' },
+    { h: '𓉐𓂋𓂱', tr: 'prỉ', ar: 'يخرج / يصعد', gr: 'فعل لازم (حركة)', cat: 'أفعال وصفات' },
+    { h: '𓅢𓂱', tr: 'ꜥq', ar: 'يدخل', gr: 'فعل لازم (حركة)', cat: 'أفعال وصفات' },
+    { h: '𓊅𓂱', tr: 'ꜥḥꜥ', ar: 'يقف', gr: 'فعل لازم', cat: 'أفعال وصفات' },
+    { h: '𓏝', tr: 'sš', ar: 'يكتب / يرسم / ينقش', gr: 'فعل / اسم', cat: 'أفعال وصفات' },
+    { h: '𓂋𓐍', tr: 'rḫ', ar: 'يعرف / يعلم', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓌰𓂋', tr: 'mr', ar: 'يحب / يرغب', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓄤', tr: 'nfr', ar: 'جميل / جيد / كامل / سعيد', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓅣𓂋', tr: 'wr', ar: 'عظيم / كبير', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓉩', tr: 'ꜥꜣ', ar: 'كبير / ضخم / عظيم', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓅤', tr: 'nḏs', ar: 'صغير / قليل', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓄈', tr: 'wsr', ar: 'قوي / نافذ / غني', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓀘', tr: 'nḫt', ar: 'قوي / منتصر', gr: 'صفة / اسم', cat: 'أفعال وصفات' },
+    { h: '𓌂', tr: 'sḫm', ar: 'قادر / مقتدر', gr: 'صفة / فعل', cat: 'أفعال وصفات' },
+    { h: '𓂸', tr: 'wꜥb', ar: 'طاهر / نقي / كاهن مطهر', gr: 'صفة / اسم', cat: 'أفعال وصفات' },
+    { h: '𓇙', tr: 'nḏm', ar: 'حلو / لطيف / مريح', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓅛', tr: 'gmỉ', ar: 'يجد / يكتشف', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓍯', tr: 'nb', ar: 'كل / جميع (تتبع الاسم)', gr: 'صفة شمول', cat: 'أفعال وصفات' },
+    { h: '𓃢𓈖', tr: 'wn', ar: 'يكون / يوجد', gr: 'فعل كينونة', cat: 'أفعال وصفات' },
+    { h: '𓌿', tr: 'stp', ar: 'يختار / المختار', gr: 'فعل / نعت ملكي', cat: 'أفعال وصفات' },
+    { h: '𓐣', tr: 'qd', ar: 'يبني / يشيد', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓂗', tr: 'ꜥḥꜣ', ar: 'يحارب / يقاتل', gr: 'فعل / اسم', cat: 'أفعال وصفات' },
+    { h: '𓍡', tr: 'zꜣ', ar: 'يحمي / يحرس', gr: 'فعل / اسم', cat: 'أفعال وصفات' },
+    { h: '𓆈', tr: 'ꜥšꜣ', ar: 'كثير / متعدد', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓐒', tr: 'qn', ar: 'شجاع / مقدام', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓌒', tr: 'rwd', ar: 'صلب / راسخ / مزدهر', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓍩', tr: 'wḏ', ar: 'يأمر / يصدر مرسوماً', gr: 'فعل / اسم', cat: 'أفعال وصفات' },
+    { h: '𓎇', tr: 'ḥs', ar: 'يمدح / يبارك / يثني على', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓄕', tr: 'wḥm', ar: 'يكرر / يعيد / يروي', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+    { h: '𓌹', tr: 'tm', ar: 'يكتمل / لا يفعل (نفي)', gr: 'فعل مساعد', cat: 'أفعال وصفات' },
+    { h: '𓐕', tr: 'mꜣꜥ', ar: 'حقيقي / عادل / مستقيم', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓌉', tr: 'ḥḏ', ar: 'أبيض / مشرق / منير', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓆍', tr: 'km', ar: 'أسود', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓆷', tr: 'wꜣḏ', ar: 'أخضر / شاب / مزدهر', gr: 'صفة', cat: 'أفعال وصفات' },
+    { h: '𓇍', tr: 'ỉw', ar: 'يأتي', gr: 'فعل حركة', cat: 'أفعال وصفات' },
+    { h: '𓏏𓅪', tr: 'twt', ar: 'مجتمع / كامل / تمثال', gr: 'صفة / اسم', cat: 'أفعال وصفات' },
+    { h: '𓋤', tr: 'ḫtm', ar: 'يختم / يغلق', gr: 'فعل متعدٍ', cat: 'أفعال وصفات' },
+
+    // --- الضمائر وحروف الجر والأدوات (25) ---
+    { h: '𓇋𓈖𓍰𓀀', tr: 'ỉnk', ar: 'أنا (ضمير منفصل)', gr: 'ضمير رفع منفصل', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏏𓍰', tr: 'ntk', ar: 'أنتَ (للمذكر)', gr: 'ضمير رفع منفصل', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏏𓍞', tr: 'ntṯ', ar: 'أنتِ (للمؤنث)', gr: 'ضمير رفع منفصل', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏏𓆐', tr: 'ntf', ar: 'هو', gr: 'ضمير رفع منفصل', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏏𓋭', tr: 'nts', ar: 'هي', gr: 'ضمير رفع منفصل', cat: 'الضمائر والأدوات' },
+    { h: '𓀀', tr: '.ỉ', ar: 'ـي / أنا (ضمير متصل للمتكلم)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓍰', tr: '.k', ar: 'ـكَ (ضمير متصل للمخاطب المذكر)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓍞', tr: '.ṯ', ar: 'ـكِ (ضمير متصل للمخاطبة المؤنثة)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓆐', tr: '.f', ar: 'ـهُ / هو (ضمير متصل للغائب)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓋭', tr: '.s', ar: 'ـها / هي (ضمير متصل للغائبة)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏥', tr: '.n', ar: 'ـنا / نحن (ضمير متصل للجمع)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓋭𓈖𓏥', tr: '.sn', ar: 'ـهم / هم (ضمير متصل للغائبين)', gr: 'ضمير متصل', cat: 'الضمائر والأدوات' },
+    { h: '𓅐', tr: 'm', ar: 'في / من / بواسطة / كـ', gr: 'حرف جر', cat: 'الضمائر والأدوات' },
+    { h: '𓈖', tr: 'n', ar: 'لـ / إلى (الملكية والتوجيه)', gr: 'حرف جر', cat: 'الضمائر والأدوات' },
+    { h: '𓂋', tr: 'r', ar: 'نحو / إلى / أكثر من', gr: 'حرف جر', cat: 'الضمائر والأدوات' },
+    { h: '𓁷𓂋', tr: 'ḥr', ar: 'على / فوق / بسبب', gr: 'حرف جر', cat: 'الضمائر والأدوات' },
+    { h: '𓌢', tr: 'ẖr', ar: 'تحت / أسفل / حاملاً', gr: 'حرف جر', cat: 'الضمائر والأدوات' },
+    { h: '𓎌', tr: 'mỉ', ar: 'مثل / كما', gr: 'حرف جر / تشبيه', cat: 'الضمائر والأدوات' },
+    { h: '𓂘', tr: 'n / nn', ar: 'لا / ليس / لم (أداة نفي)', gr: 'أداة نفي', cat: 'الضمائر والأدوات' },
+    { h: '𓇋𓅪', tr: 'ỉw', ar: 'إن / يكون (أداة استهلال الجملة)', gr: 'أداة استهلال', cat: 'الضمائر والأدوات' },
+    { h: '𓅧', tr: 'pꜣ', ar: 'هذا / الـ (اسم إشارة للمذكر)', gr: 'اسم إشارة', cat: 'الضمائر والأدوات' },
+    { h: '𓏏𓄿', tr: 'tꜣ', ar: 'هذه / الـ (اسم إشارة للمؤنث)', gr: 'اسم إشارة', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓄿', tr: 'nꜣ', ar: 'هؤلاء / الـ (اسم إشارة للجمع)', gr: 'اسم إشارة', cat: 'الضمائر والأدوات' },
+    { h: '𓈖𓏏𓏭', tr: 'nty', ar: 'الذي / التي (اسم موصول)', gr: 'اسم موصول', cat: 'الضمائر والأدوات' },
+    { h: '𓇋𓈖', tr: 'ỉn', ar: 'بواسطة / هل (أداة استفهام أو فاعل)', gr: 'أداة', cat: 'الضمائر والأدوات' },
+
+    // --- الأسرة والمجتمع والحياة (25) ---
+    { h: '𓇋𓏏𓆐𓀀', tr: 'ỉtf', ar: 'أب / والد', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓅌𓏏𓁐', tr: 'mwt', ar: 'أم / والدة', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓅦𓀀', tr: 'sꜣ', ar: 'ابن', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓅦𓏏𓁐', tr: 'sꜣt', ar: 'ابنة', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓌜𓈖𓀀', tr: 'sn', ar: 'أخ', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓌜𓈖𓏏𓁐', tr: 'snt', ar: 'أخت', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓈝𓏏𓁐', tr: 'ḥmt', ar: 'زوجة / امرأة', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓉭𓀀', tr: 'z', ar: 'رجل / إنسان', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓀑', tr: 'ẖrd', ar: 'طفل', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓉐𓏤', tr: 'pr', ar: 'بيت / منزل / أسرة', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓏏𓏐', tr: 't', ar: 'خبز', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓎏', tr: 'ḥnqt', ar: 'مشروب الشعير (جعة)', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓇝', tr: 'ỉt', ar: 'شعير / قمح', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓆤𓏏', tr: 'bỉt', ar: 'عسل النحل', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓊀', tr: 'dpt', ar: 'قارب / سفينة', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓏝𓀀', tr: 'sš', ar: 'كاتب / مثقف', gr: 'اسم مهنة', cat: 'الأسرة والمجتمع' },
+    { h: '𓏛', tr: 'mḏꜣt', ar: 'كتاب / لفافة بردي مكتوبة', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓂋𓐍𓏛', tr: 'rḫ', ar: 'علم / معرفة / حكمة', gr: 'اسم / مصدر', cat: 'الأسرة والمجتمع' },
+    { h: '𓏡', tr: 'bỉnt / ḥst', ar: 'قيثارة / موسيقى', gr: 'اسم', cat: 'الأسرة والمجتمع' },
+    { h: '𓊷', tr: 'snṯr', ar: 'بخور / عطر مقدس', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓍻', tr: 'ḥb', ar: 'عيد / احتفال', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+    { h: '𓂸𓀀', tr: 'wꜥb', ar: 'كاهن مطهر', gr: 'اسم مهنة', cat: 'الأسرة والمجتمع' },
+    { h: '𓀉', tr: 'kꜣt', ar: 'عمل / حرفة / بناء', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓇓𓏏𓈖𓏏', tr: 'nswt', ar: 'مُلك / عرش الملكية', gr: 'اسم مؤنث', cat: 'الأسرة والمجتمع' },
+    { h: '𓊭', tr: 'qrsw', ar: 'تابوت', gr: 'اسم مذكر', cat: 'الأسرة والمجتمع' },
+
+    // --- الحيوانات والرموز المقدسة (20) ---
+    { h: '𓃖', tr: 'mꜣỉ', ar: 'أسد', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓃀', tr: 'kꜣ', ar: 'ثور (رمز القوة والخصوبة)', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓃍', tr: 'mỉw', ar: 'قط', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓃚', tr: 'ꜣbw', ar: 'فيل', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓆊', tr: 'mzḥ', ar: 'تمساح', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓆓', tr: 'ỉꜥrt', ar: 'أفعى الكوبرا الملكية (الصل)', gr: 'اسم مؤنث', cat: 'الحيوانات والرموز' },
+    { h: '𓆣', tr: 'ḫprr', ar: 'خنفساء الجعران المقدس', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓅃', tr: 'bỉk', ar: 'صقر', gr: 'اسم مذكر', cat: 'الحيوانات والرموز' },
+    { h: '𓅐', tr: 'm', ar: 'بومة', gr: 'رمز صوتي', cat: 'الحيوانات والرموز' },
+    { h: '𓆛', tr: 'ỉn / rm', ar: 'سمكة', gr: 'اسم', cat: 'الحيوانات والرموز' },
+    { h: '𓍛', tr: 'šnw', ar: 'الخرطوش الملكي (حلقة الحماية)', gr: 'رمز ملكي', cat: 'الحيوانات والرموز' },
+    { h: '𓋕', tr: 'sḫmty', ar: 'التاج المزدوج لمصر الموحدة', gr: 'رمز ملكي', cat: 'الحيوانات والرموز' },
+    { h: '𓋑', tr: 'ḥḏt', ar: 'التاج الأبيض للجنوب', gr: 'رمز ملكي', cat: 'الحيوانات والرموز' },
+    { h: '𓋓', tr: 'dšrt', ar: 'التاج الأحمر للشمال', gr: 'رمز ملكي', cat: 'الحيوانات والرموز' },
+    { h: '𓋷', tr: 'ḥqꜣ', ar: 'صولجان الحكم (حقا)', gr: 'رمز ملكي', cat: 'الحيوانات والرموز' },
+    { h: '𓅵', tr: 'šwt', ar: 'ريشة الحقيقة والعدالة (ماعت)', gr: 'رمز مقدس', cat: 'الحيوانات والرموز' },
+    { h: '𓍐', tr: 'mḫꜣt', ar: 'ميزان العدالة (محاكمة الموتى)', gr: 'رمز مقدس', cat: 'الحيوانات والرموز' },
+    { h: '𓊼', tr: 'ḏd', ar: 'عمود الجد (عمود أوزيريس)', gr: 'رمز مقدس', cat: 'الحيوانات والرموز' },
+    { h: '𓋹', tr: 'ꜥnḫ', ar: 'مفتاح الحياة (عنخ)', gr: 'رمز مقدس', cat: 'الحيوانات والرموز' },
+    { h: '𓌀', tr: 'wꜣs', ar: 'صولجان واس (السيادة)', gr: 'رمز مقدس', cat: 'الحيوانات والرموز' },
+
+    // --- الأرقام والزمن (15) ---
+    { h: '𓏤', tr: 'wꜥ', ar: 'واحد (1)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓏤𓏤', tr: 'snwy', ar: 'اثنان (2)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓏥', tr: 'ḫmt', ar: 'ثلاثة (3)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓏤𓏤𓏤𓏤', tr: 'fdw', ar: 'أربعة (4)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓇼', tr: 'dỉw', ar: 'خمسة (5)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓍥', tr: 'mḏ', ar: 'عشرة (10)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓍒', tr: 'št', ar: 'مائة (100)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓆶', tr: 'ḫꜣ', ar: 'ألف (1,000)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓂭', tr: 'ḏbꜥ', ar: 'عشرة آلاف (10,000)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓆏', tr: 'ḥfn', ar: 'مائة ألف (100,000)', gr: 'عدد', cat: 'الأرقام والزمن' },
+    { h: '𓁤', tr: 'ḥḥ', ar: 'مليون / أبدية (1,000,000)', gr: 'عدد / مفهوم', cat: 'الأرقام والزمن' },
+    { h: '𓇳𓏤', tr: 'hrw', ar: 'يوم / نهار', gr: 'اسم زمان', cat: 'الأرقام والزمن' },
+    { h: '𓇹𓏤', tr: 'ꜣbd', ar: 'شهر', gr: 'اسم زمان', cat: 'الأرقام والزمن' },
+    { h: '𓆰𓏏', tr: 'rnpt', ar: 'سنة / عام', gr: 'اسم زمان', cat: 'الأرقام والزمن' },
+    { h: '𓆑𓏏', tr: 'ḏt', ar: 'الأبدية / الخلود', gr: 'اسم زمان', cat: 'الأرقام والزمن' }
+];
+
+// تحميل المفردات الشخصية المحفوظة من LocalStorage
+let customEntries = JSON.parse(localStorage.getItem('medu_netjer_custom_lexicon') || '[]');
+
+function getFullDictionary() {
+    return [...customEntries, ...BASE_DICTIONARY];
+}
+
+// ----------------------------------------------------------------------------
+// 3. إدارة التبويبات الرئيسية
+// ----------------------------------------------------------------------------
+document.querySelectorAll('.nav-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        switchMainTab(target);
+    });
+});
+
+function switchMainTab(tabId) {
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === tabId));
+}
+
+function showToast(text) {
+    const el = document.getElementById('toast-msg');
+    el.textContent = text;
+    el.classList.add('visible');
+    setTimeout(() => el.classList.remove('visible'), 2400);
+}
+
+// ----------------------------------------------------------------------------
+// 4. لوحة جاردنر التفاعلية (Gardiner's Sign List Keyboard)
+// ----------------------------------------------------------------------------
+let activeGardinerTab = 'UNILITERAL'; // البدء بالأبجدية أحادية الصوت لسهولة التعلم
+
+function renderGardinerCategories() {
+    const row = document.getElementById('gardiner-cat-tabs');
+    row.innerHTML = '';
+
+    const specialTabs = [
+        { code: 'UNILITERAL', label: '🔤 الأبجدية أحادية الصوت (24)' },
+        { code: 'MULTI', label: '🔗 الثنائية والثلاثية الصوت' }
+    ];
+
+    specialTabs.forEach(st => {
+        const b = document.createElement('button');
+        b.className = `g-cat-btn special-tab ${activeGardinerTab === st.code ? 'active' : ''}`;
+        b.textContent = st.label;
+        b.onclick = () => {
+            activeGardinerTab = st.code;
+            document.getElementById('gardiner-search').value = '';
+            renderGardinerCategories();
+            renderGardinerGrid();
+        };
+        row.appendChild(b);
+    });
+
+    GARDINER_DATA.forEach(cat => {
+        const b = document.createElement('button');
+        b.className = `g-cat-btn ${activeGardinerTab === cat.code ? 'active' : ''}`;
+        b.textContent = cat.name;
+        b.onclick = () => {
+            activeGardinerTab = cat.code;
+            document.getElementById('gardiner-search').value = '';
+            renderGardinerCategories();
+            renderGardinerGrid();
+        };
+        row.appendChild(b);
+    });
+}
+
+function renderGardinerGrid(filterText = '') {
+    const grid = document.getElementById('gardiner-signs-grid');
+    grid.innerHTML = '';
+    const q = filterText.trim().toLowerCase();
+
+    let list = [];
+    if (q) {
+        list = ALL_SIGNS.filter(s =>
+            s.c.toLowerCase().includes(q) ||
+            s.p.toLowerCase().includes(q) ||
+            s.m.toLowerCase().includes(q) ||
+            s.t.toLowerCase().includes(q) ||
+            s.g === q
+        );
+    } else if (activeGardinerTab === 'UNILITERAL') {
+        list = ALL_SIGNS.filter(s => s.t.includes('أحادي الصوت'));
+    } else if (activeGardinerTab === 'MULTI') {
+        list = ALL_SIGNS.filter(s => s.t.includes('ثنائي') || s.t.includes('ثلاثي'));
+    } else {
+        const cat = GARDINER_DATA.find(c => c.code === activeGardinerTab);
+        list = cat ? cat.signs : [];
+    }
+
+    list.forEach(sign => {
+        const key = document.createElement('div');
+        key.className = 'g-key';
+        key.innerHTML = `
+            <span class="sym hiero">${sign.g}</span>
+            <span class="cod">${sign.c} • ${sign.p.split('/')[0].trim()}</span>
+            <span class="dsc">${sign.m}</span>
         `;
-      }).join('');
-    }
+        key.onclick = () => {
+            inspectSign(sign);
+            insertToken(sign.g);
+        };
+        grid.appendChild(key);
+    });
+}
 
-    function handleSelectMcq(qIdx, optIdx) {
-      if (isGraded) {
-        showToast('تم تصحيح الامتحان بالفعل؛ اضغط «إعادة المحاولة» لبدء جولة جديدة.');
+function inspectSign(sign) {
+    document.getElementById('insp-glyph').textContent = sign.g;
+    document.getElementById('insp-code').textContent = sign.c;
+    document.getElementById('insp-type').textContent = sign.t;
+    document.getElementById('insp-phonetic').textContent = sign.p;
+    document.getElementById('insp-meaning').textContent = sign.m;
+}
+
+document.getElementById('gardiner-search').addEventListener('input', e => {
+    renderGardinerGrid(e.target.value);
+});
+
+// ----------------------------------------------------------------------------
+// 5. محرك التحليل الصرفي واللغوي (Morphological & Linguistic Analyzer)
+// ----------------------------------------------------------------------------
+const hieroTextarea = document.getElementById('hiero-textarea');
+let readingDir = 'LTR'; // LTR = من اليسار لليمين (الافتراضي في يونيكود)
+
+function toggleReadingDirection() {
+    readingDir = readingDir === 'LTR' ? 'RTL' : 'LTR';
+    const dirText = document.getElementById('dir-text');
+    if (readingDir === 'LTR') {
+        dirText.textContent = 'من اليسار إلى اليمين (→)';
+        hieroTextarea.style.direction = 'ltr';
+    } else {
+        dirText.textContent = 'من اليمين إلى اليسار (←)';
+        hieroTextarea.style.direction = 'rtl';
+    }
+    analyzeInputText();
+}
+
+function insertToken(token) {
+    const start = hieroTextarea.selectionStart;
+    const end = hieroTextarea.selectionEnd;
+    const text = hieroTextarea.value;
+    hieroTextarea.value = text.slice(0, start) + token + text.slice(end);
+    hieroTextarea.focus();
+    hieroTextarea.selectionStart = hieroTextarea.selectionEnd = start + token.length;
+    analyzeInputText();
+}
+
+function backspaceInput() {
+    const arr = Array.from(hieroTextarea.value);
+    arr.pop();
+    hieroTextarea.value = arr.join('');
+    analyzeInputText();
+}
+
+function resetAnalyzer() {
+    hieroTextarea.value = '';
+    document.getElementById('reverse-search-input').value = '';
+    analyzeInputText();
+}
+
+function loadClassicText(txt) {
+    hieroTextarea.value = txt;
+    analyzeInputText();
+    showToast('تم تحميل النص الأثري للتحليل');
+}
+
+function analyzeInputText() {
+    const raw = hieroTextarea.value.trim();
+    const container = document.getElementById('analysis-results');
+    container.innerHTML = '';
+
+    if (!raw) {
+        container.innerHTML = `
+            <div style="text-align:center; padding:30px 15px; color:var(--text-muted);">
+                <div class="hiero" style="font-size:2.6rem; color:var(--gold-main); margin-bottom:8px;">𓁹</div>
+                أدخل علامات هيروغليفية أو اختر صيغة أثرية لعرض النسخ الصوتي الأكاديمي، المعنى، الوظيفة النحوية، وتفكيك كل علامة حسب تصنيف جاردنر.
+            </div>
+        `;
         return;
-      }
-      mcqSelections[qIdx] = optIdx;
-      updateAnsweredBadge();
-      renderMcqPanel();
-      filterQuestions();
     }
 
-    function handleSelectTf(qIdx, val) {
-      if (isGraded) {
-        showToast('تم تصحيح الامتحان بالفعل؛ اضغط «إعادة المحاولة» لبدء جولة جديدة.');
+    const dict = getFullDictionary();
+
+    // التحقق أولاً إن كان النص الكامل يطابق عبارة مركبة في القاموس
+    const fullPhraseMatch = dict.find(d => d.h === raw);
+    if (fullPhraseMatch) {
+        container.appendChild(buildWordAnalysisCard(raw, fullPhraseMatch));
         return;
-      }
-      tfSelections[qIdx] = val;
-      updateAnsweredBadge();
-      renderTfPanel();
-      filterQuestions();
     }
 
-    function toggleSingleEssay(idx) {
-      const box = document.getElementById(`essay-ans-${idx}`);
-      if (box) box.classList.toggle('hidden');
+    // تقسيم الجملة إلى كلمات (بناءً على المسافات)
+    let tokens = raw.split(/\s+/).filter(Boolean);
+    if (readingDir === 'RTL') {
+        tokens = tokens.reverse();
     }
 
-    function gradeObjectiveExam() {
-      let mcqCorrect = 0;
-      MCQ_QUESTIONS.forEach((item, idx) => {
-        if (mcqSelections[idx] === item.ans) mcqCorrect++;
-      });
+    tokens.forEach(token => {
+        const match = dict.find(d => d.h === token);
+        container.appendChild(buildWordAnalysisCard(token, match));
+    });
+}
 
-      let tfCorrect = 0;
-      TF_QUESTIONS.forEach((item, idx) => {
-        if (tfSelections[idx] === item.ans) tfCorrect++;
-      });
+function buildWordAnalysisCard(hieroWord, dictEntry) {
+    const card = document.createElement('div');
+    card.className = 'word-card';
 
-      isGraded = true;
-      allExplanationsVisible = true;
+    const chars = Array.from(hieroWord);
+    let deducedPhonetics = [];
+    let deducedMeanings = [];
 
-      const totalCorrect = mcqCorrect + tfCorrect;
-      const percentage = ((totalCorrect / 200) * 100).toFixed(1);
-
-      const scoreBadge = document.getElementById('scoreBadge');
-      if (scoreBadge) {
-        scoreBadge.textContent = `🏆 النتيجة: ${totalCorrect} / 200 (${percentage}%)`;
-        scoreBadge.classList.remove('hidden');
-      }
-
-      const banner = document.getElementById('resultBanner');
-      const summaryText = document.getElementById('resultSummaryText');
-      const feedbackText = document.getElementById('resultFeedbackText');
-
-      if (summaryText) {
-        summaryText.textContent = `الاختياري: ${mcqCorrect} / 100  •  الصح والخطأ: ${tfCorrect} / 100  •  الإجمالي: ${totalCorrect} / 200 (${percentage}%)`;
-      }
-      if (feedbackText) {
-        if (percentage >= 85) {
-          feedbackText.textContent = 'ممتاز جداً! استيعابك لتفاصيل الفنون الصغرى (التمائم، الأوشابتي، الأختام، الحلي، والأواني الكانوبية) ممتاز للغاية.';
-        } else if (percentage >= 65) {
-          feedbackText.textContent = 'جيد جداً! راجع الشروحات أسفل الأسئلة التي أخطأت فيها لتثبيت التواريخ والمصطلحات الدقيقة.';
-        } else {
-          feedbackText.textContent = 'بداية جيدة؛ استخدم الشروحات أسفل كل سؤال وتبويب الأسئلة المقالية لمراجعة النقاط الأساسية خطوة بخطوة.';
+    chars.forEach(ch => {
+        const info = SIGN_LOOKUP.get(ch);
+        if (info) {
+            if (!info.t.includes('مخصص')) {
+                deducedPhonetics.push(info.p.split('/')[0].trim());
+            }
+            const cleanM = info.m.split('(')[0].trim();
+            deducedMeanings.push(cleanM);
         }
-      }
-      if (banner) banner.classList.remove('hidden');
+    });
 
-      renderMcqPanel();
-      renderTfPanel();
-      renderEssayPanel();
-      filterQuestions();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      showToast('تم تصحيح الأسئلة الموضوعية وإظهار التوضيحات.');
+    const translitText = dictEntry ? dictEntry.tr : (deducedPhonetics.join('-') || 'غير محدد');
+    const arabicMeaning = dictEntry ? dictEntry.ar : `تركيب علامات: (${deducedMeanings.join(' + ') || 'علامات غير مفهرسة'})`;
+    const grammarRole = dictEntry ? dictEntry.gr : 'تحليل تركيبي للعلامات';
+
+    let chipsHTML = '';
+    chars.forEach(ch => {
+        const info = SIGN_LOOKUP.get(ch);
+        if (info) {
+            chipsHTML += `
+                <div class="decomp-chip" title="${info.m}">
+                    <span class="g-sym hiero">${ch}</span>
+                    <span class="g-cod">${info.c} • ${info.p.split('/')[0].trim()}</span>
+                    <span class="g-typ">${info.t.split('(')[0].trim()}</span>
+                </div>
+            `;
+        } else {
+            chipsHTML += `
+                <div class="decomp-chip">
+                    <span class="g-sym hiero">${ch}</span>
+                    <span class="g-cod">علامة</span>
+                    <span class="g-typ">يونيكود</span>
+                </div>
+            `;
+        }
+    });
+
+    card.innerHTML = `
+        <div class="word-card-header">
+            <span class="word-hiero-main hiero">${hieroWord}</span>
+            <span class="grammar-tag">${grammarRole}</span>
+        </div>
+        <div class="word-meaning-row">📖 المعنى: ${arabicMeaning}</div>
+        <div class="word-phonetic-row">🗣️ النسخ الصوتي الأكاديمي: <strong class="translit" style="font-size:1rem; color:#fff;">${translitText}</strong></div>
+        <div class="signs-decomposition">${chipsHTML}</div>
+    `;
+
+    return card;
+}
+
+hieroTextarea.addEventListener('input', analyzeInputText);
+
+// البحث العكسي من العربية أو النسخ الصوتي
+document.getElementById('reverse-search-input').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    if (!q) return;
+
+    const dict = getFullDictionary();
+    const words = q.split(/\s+/);
+    let foundHieros = [];
+
+    words.forEach(w => {
+        const cleanW = w.replace(/^ال/, '');
+        const hit = dict.find(item =>
+            item.ar.toLowerCase().includes(w) ||
+            (cleanW.length >= 2 && item.ar.toLowerCase().includes(cleanW)) ||
+            item.tr.toLowerCase() === w
+        );
+        if (hit) foundHieros.push(hit.h);
+    });
+
+    if (foundHieros.length > 0) {
+        hieroTextarea.value = foundHieros.join(' ');
+        analyzeInputText();
+    }
+});
+
+function copyElementValue(id) {
+    const el = document.getElementById(id);
+    if (!el.value) return;
+    el.select();
+    document.execCommand('copy');
+    showToast('تم نسخ النص الهيروغليفي!');
+}
+
+function copyAnalysisSummary() {
+    const text = document.getElementById('analysis-results').innerText;
+    const temp = document.createElement('textarea');
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    document.execCommand('copy');
+    document.body.removeChild(temp);
+    showToast('تم نسخ التقرير التحليلي!');
+}
+
+// ----------------------------------------------------------------------------
+// 6. القاموس الأكاديمي والمفردات الشخصية (LocalStorage + JSON Export/Import)
+// ----------------------------------------------------------------------------
+function renderDictionaryList() {
+    const container = document.getElementById('dict-cards-container');
+    const statsEl = document.getElementById('dict-stats-text');
+    const query = document.getElementById('dict-query').value.trim().toLowerCase();
+    const catFilter = document.getElementById('dict-cat-filter').value;
+
+    const fullList = getFullDictionary();
+    const filtered = fullList.filter(item => {
+        const matchCat = catFilter === 'all' || item.cat === catFilter;
+        const matchText = !query ||
+            item.ar.toLowerCase().includes(query) ||
+            item.tr.toLowerCase().includes(query) ||
+            item.h.includes(query) ||
+            item.gr.toLowerCase().includes(query);
+        return matchCat && matchText;
+    });
+
+    statsEl.textContent = `📚 يعرض ${filtered.length} من إجمالي ${fullList.length} مدخل لغوي موثق (انقر على أي بطاقة لتحليلها صرفياً)`;
+    container.innerHTML = '';
+
+    filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'lex-card';
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="hiero" style="font-size:2rem; color:var(--gold-bright); letter-spacing:2px;">${item.h}</span>
+                <span class="grammar-tag">${item.cat}</span>
+            </div>
+            <div style="font-size:1.05rem; font-weight:700; color:#fff;">${item.ar}</div>
+            <div style="font-size:0.84rem; color:var(--turquoise);">
+                النسخ الصوتي: <strong class="translit" style="color:#fff;">${item.tr}</strong> • <span>${item.gr}</span>
+            </div>
+        `;
+        card.onclick = () => {
+            hieroTextarea.value = item.h;
+            analyzeInputText();
+            switchMainTab('tab-analyzer');
+            showToast(`تم نقل "${item.ar}" إلى المحلل اللغوي`);
+        };
+        container.appendChild(card);
+    });
+}
+
+document.getElementById('dict-query').addEventListener('input', renderDictionaryList);
+document.getElementById('dict-cat-filter').addEventListener('change', renderDictionaryList);
+
+function toggleCustomForm() {
+    document.getElementById('custom-entry-form').classList.toggle('open');
+}
+
+function saveCustomEntry() {
+    const h = document.getElementById('new-hiero').value.trim();
+    const tr = document.getElementById('new-translit').value.trim();
+    const ar = document.getElementById('new-arabic').value.trim();
+    const gr = document.getElementById('new-grammar').value.trim() || 'مفردة مخصصة';
+
+    if (!h || !ar) {
+        showToast('يرجى إدخال الرموز الهيروغليفية والمعنى بالعربية على الأقل');
+        return;
     }
 
-    function toggleAllExplanations() {
-      allExplanationsVisible = !allExplanationsVisible;
-      renderMcqPanel();
-      renderTfPanel();
-      renderEssayPanel();
-      filterQuestions();
-      showToast(allExplanationsVisible ? 'تم إظهار جميع الشروحات والإجابات النموذجية.' : 'تم إخفاء الشروحات والإجابات النموذجية.');
+    customEntries.unshift({ h, tr: tr || '—', ar, gr, cat: 'مفرداتي الخاصة' });
+    localStorage.setItem('medu_netjer_custom_lexicon', JSON.stringify(customEntries));
+
+    document.getElementById('new-hiero').value = '';
+    document.getElementById('new-translit').value = '';
+    document.getElementById('new-arabic').value = '';
+    document.getElementById('new-grammar').value = '';
+    toggleCustomForm();
+    renderDictionaryList();
+    showToast('تم حفظ المفردة في قاموسك الشخصي!');
+}
+
+function exportCustomLexicon() {
+    const dataStr = JSON.stringify(customEntries, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'medu_netjer_lexicon.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('تم تصدير ملف المفردات بنجاح');
+}
+
+function importCustomLexicon(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        try {
+            const imported = JSON.parse(e.target.result);
+            if (Array.isArray(imported)) {
+                customEntries = [...imported, ...customEntries];
+                localStorage.setItem('medu_netjer_custom_lexicon', JSON.stringify(customEntries));
+                renderDictionaryList();
+                showToast(`تم استيراد ${imported.length} مفردة بنجاح!`);
+            }
+        } catch (err) {
+            showToast('ملف JSON غير صالح');
+        }
+    };
+    reader.readAsText(file);
+}
+
+// ----------------------------------------------------------------------------
+// 7. معمل معالجة صور النقوش والتفريغ التفاعلي (Epigraphic Image Lab)
+// ----------------------------------------------------------------------------
+const epiCanvas = document.getElementById('epigraphy-canvas');
+const epiCtx = epiCanvas.getContext('2d');
+const epiVideo = document.getElementById('epigraphy-video');
+let epiImageObj = null;
+let epiStream = null;
+let isInverted = false;
+let epiPins = []; // { xPct, yPct, sign }
+
+function populatePinSelector() {
+    const sel = document.getElementById('pin-sign-selector');
+    sel.innerHTML = '';
+    ALL_SIGNS.forEach(s => {
+        const opt = document.createElement('option');
+        opt.value = s.g;
+        opt.textContent = `${s.g} — ${s.c} (${s.p.split('/')[0].trim()}) : ${s.m.split('(')[0].trim()}`;
+        sel.appendChild(opt);
+    });
+}
+
+async function startEpigraphyCamera() {
+    try {
+        if (epiStream) epiStream.getTracks().forEach(t => t.stop());
+        epiStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
+        epiVideo.srcObject = epiStream;
+        epiVideo.style.display = 'block';
+        epiCanvas.style.display = 'none';
+        showToast('الكاميرا نشطة — اضغط "التقاط" لتجميد النقش وتحليله');
+    } catch (err) {
+        showToast('تعذر فتح الكاميرا — يمكنك رفع صورة أو تجربة اللوحة الأثرية');
+    }
+}
+
+function snapCameraFrame() {
+    if (!epiStream || epiVideo.readyState < 2) {
+        showToast('شغّل الكاميرا أولاً!');
+        return;
+    }
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = epiVideo.videoWidth || 640;
+    tempCanvas.height = epiVideo.videoHeight || 480;
+    tempCanvas.getContext('2d').drawImage(epiVideo, 0, 0);
+
+    const img = new Image();
+    img.onload = () => {
+        epiImageObj = img;
+        epiVideo.style.display = 'none';
+        epiCanvas.style.display = 'block';
+        epiPins = [];
+        renderPinsUI();
+        applyEpigraphyFilters();
+    };
+    img.src = tempCanvas.toDataURL('image/png');
+}
+
+function loadEpigraphyUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+            if (epiStream) { epiStream.getTracks().forEach(t => t.stop()); epiStream = null; }
+            epiImageObj = img;
+            epiVideo.style.display = 'none';
+            epiCanvas.style.display = 'block';
+            epiPins = [];
+            renderPinsUI();
+            applyEpigraphyFilters();
+        };
+        img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+function loadSampleStela() {
+    if (epiStream) { epiStream.getTracks().forEach(t => t.stop()); epiStream = null; }
+    const off = document.createElement('canvas');
+    off.width = 680;
+    off.height = 380;
+    const octx = off.getContext('2d');
+
+    // خلفية حجر جيري منقوش
+    const grad = octx.createLinearGradient(0, 0, 680, 380);
+    grad.addColorStop(0, '#c2b296');
+    grad.addColorStop(0.5, '#a89677');
+    grad.addColorStop(1, '#8c7a5b');
+    octx.fillStyle = grad;
+    octx.fillRect(0, 0, 680, 380);
+
+    // إطار خرطوش محفور
+    octx.strokeStyle = '#4a3d28';
+    octx.lineWidth = 6;
+    octx.strokeRect(70, 75, 540, 230);
+
+    // نقش هيروغليفي غائر: 𓇓𓏏𓈖 𓊵𓏏𓊪 𓋹𓍑𓋴
+    octx.fillStyle = '#3b301e';
+    octx.font = '76px "Noto Sans Egyptian Hieroglyphs", sans-serif';
+    octx.textAlign = 'center';
+    octx.textBaseline = 'middle';
+    octx.fillText('𓇓 𓏏 𓈖   𓊵 𓋹', 340, 190);
+
+    const img = new Image();
+    img.onload = () => {
+        epiImageObj = img;
+        epiVideo.style.display = 'none';
+        epiCanvas.style.display = 'block';
+        epiPins = [];
+        renderPinsUI();
+        applyEpigraphyFilters();
+        showToast('تم تحميل اللوحة الأثرية — انقر على أي علامة لتفريغها');
+    };
+    img.src = off.toDataURL();
+}
+
+function applyEpigraphyFilters() {
+    if (!epiImageObj) return;
+    const contrast = document.getElementById('filter-contrast').value;
+    const brightness = document.getElementById('filter-brightness').value;
+    const gray = document.getElementById('filter-gray').value;
+
+    document.getElementById('val-contrast').textContent = `${contrast}%`;
+    document.getElementById('val-brightness').textContent = `${brightness}%`;
+    document.getElementById('val-gray').textContent = `${gray}%`;
+
+    epiCanvas.width = epiImageObj.width;
+    epiCanvas.height = epiImageObj.height;
+
+    epiCtx.save();
+    epiCtx.filter = `contrast(${contrast}%) brightness(${brightness}%) grayscale(${gray}%) invert(${isInverted ? 100 : 0}%)`;
+    epiCtx.drawImage(epiImageObj, 0, 0, epiCanvas.width, epiCanvas.height);
+    epiCtx.restore();
+
+    // رسم الدبابيس المرقمة فوق الصورة
+    epiPins.forEach((pin, idx) => {
+        const px = pin.xPct * epiCanvas.width;
+        const py = pin.yPct * epiCanvas.height;
+
+        epiCtx.beginPath();
+        epiCtx.arc(px, py, 16, 0, Math.PI * 2);
+        epiCtx.fillStyle = 'rgba(212, 175, 55, 0.92)';
+        epiCtx.fill();
+        epiCtx.strokeStyle = '#0a1324';
+        epiCtx.lineWidth = 2.5;
+        epiCtx.stroke();
+
+        epiCtx.fillStyle = '#0a1324';
+        epiCtx.font = 'bold 14px Cairo, sans-serif';
+        epiCtx.textAlign = 'center';
+        epiCtx.textBaseline = 'middle';
+        epiCtx.fillText(idx + 1, px, py);
+    });
+}
+
+function toggleInvertFilter() {
+    isInverted = !isInverted;
+    applyEpigraphyFilters();
+}
+
+function resetEpigraphyFilters() {
+    document.getElementById('filter-contrast').value = 120;
+    document.getElementById('filter-brightness').value = 105;
+    document.getElementById('filter-gray').value = 0;
+    isInverted = false;
+    applyEpigraphyFilters();
+}
+
+epiCanvas.addEventListener('click', e => {
+    if (!epiImageObj) return;
+    const rect = epiCanvas.getBoundingClientRect();
+    const xPct = (e.clientX - rect.left) / rect.width;
+    const yPct = (e.clientY - rect.top) / rect.height;
+    const selectedSign = document.getElementById('pin-sign-selector').value;
+
+    epiPins.push({ xPct, yPct, sign: selectedSign });
+    applyEpigraphyFilters();
+    renderPinsUI();
+});
+
+function assignSignToLastPin() {
+    if (epiPins.length === 0) {
+        showToast('انقر على الصورة أولاً لوضع دبوس!');
+        return;
+    }
+    epiPins[epiPins.length - 1].sign = document.getElementById('pin-sign-selector').value;
+    applyEpigraphyFilters();
+    renderPinsUI();
+}
+
+function clearEpigraphyPins() {
+    epiPins = [];
+    applyEpigraphyFilters();
+    renderPinsUI();
+}
+
+function renderPinsUI() {
+    const list = document.getElementById('pins-list');
+    const lineEl = document.getElementById('transcribed-line');
+    list.innerHTML = '';
+
+    epiPins.forEach((pin, idx) => {
+        const info = SIGN_LOOKUP.get(pin.sign);
+        const row = document.createElement('div');
+        row.className = 'pin-row';
+        row.innerHTML = `
+            <div>
+                <strong style="color:var(--gold-bright);">#${idx + 1}</strong>
+                <span class="hiero" style="font-size:1.6rem; margin:0 8px;">${pin.sign}</span>
+                <span style="font-size:0.82rem; color:var(--turquoise);">${info ? info.c + ' (' + info.p.split('/')[0].trim() + ')' : ''}</span>
+            </div>
+            <button class="btn" style="padding:3px 8px;" onclick="removePin(${idx})">✕</button>
+        `;
+        list.appendChild(row);
+    });
+
+    const transcribed = epiPins.map(p => p.sign).join('');
+    lineEl.textContent = transcribed || '—';
+}
+
+function removePin(index) {
+    epiPins.splice(index, 1);
+    applyEpigraphyFilters();
+    renderPinsUI();
+}
+
+function sendTranscriptionToAnalyzer() {
+    const transcribed = epiPins.map(p => p.sign).join('');
+    if (!transcribed) {
+        showToast('لا يوجد نص مُفرّغ بعد!');
+        return;
+    }
+    hieroTextarea.value = transcribed;
+    analyzeInputText();
+    switchMainTab('tab-analyzer');
+    showToast('تم إرسال النص المُفرّغ إلى المحلل اللغوي!');
+}
+
+// ----------------------------------------------------------------------------
+// 8. وضع الاختبار والتدريب التفاعلي (Quiz Mode)
+// ----------------------------------------------------------------------------
+let quizScore = 0;
+let quizTotal = 0;
+let quizStreak = 0;
+let currentCorrectAnswer = '';
+let currentExplanation = '';
+
+function generateQuizQuestion() {
+    const mode = document.getElementById('quiz-mode-select').value;
+    const glyphEl = document.getElementById('quiz-prompt-glyph');
+    const textEl = document.getElementById('quiz-prompt-text');
+    const hintEl = document.getElementById('quiz-category-hint');
+    const optsContainer = document.getElementById('quiz-options');
+    const feedbackEl = document.getElementById('quiz-feedback');
+
+    feedbackEl.textContent = '';
+    optsContainer.innerHTML = '';
+
+    let options = [];
+
+    if (mode === 'phonetic') {
+        const target = ALL_SIGNS[Math.floor(Math.random() * ALL_SIGNS.length)];
+        hintEl.textContent = `الفئة: ${target.catName}`;
+        glyphEl.textContent = target.g;
+        textEl.textContent = 'ما هو كود جاردنر والقيمة الصوتية لهذه العلامة؟';
+        currentCorrectAnswer = `${target.c} — الصوت: ${target.p}`;
+        currentExplanation = `${target.g} (${target.c}): ${target.m}`;
+
+        options.push(currentCorrectAnswer);
+        while (options.length < 4) {
+            const rand = ALL_SIGNS[Math.floor(Math.random() * ALL_SIGNS.length)];
+            const cand = `${rand.c} — الصوت: ${rand.p}`;
+            if (!options.includes(cand)) options.push(cand);
+        }
+    } else if (mode === 'translation') {
+        const dict = getFullDictionary();
+        const target = dict[Math.floor(Math.random() * dict.length)];
+        hintEl.textContent = `التصنيف: ${target.cat} • النطق: ${target.tr}`;
+        glyphEl.textContent = target.h;
+        textEl.textContent = 'ما هو المعنى العربي الصحيح لهذا التركيب الهيروغليفي؟';
+        currentCorrectAnswer = target.ar;
+        currentExplanation = `${target.h} (${target.tr}) تعني: ${target.ar}`;
+
+        options.push(currentCorrectAnswer);
+        while (options.length < 4) {
+            const rand = dict[Math.floor(Math.random() * dict.length)];
+            if (!options.includes(rand.ar)) options.push(rand.ar);
+        }
+    } else {
+        const target = ALL_SIGNS[Math.floor(Math.random() * ALL_SIGNS.length)];
+        hintEl.textContent = `كود جاردنر: ${target.c} • ${target.m.split('(')[0].trim()}`;
+        glyphEl.textContent = target.g;
+        textEl.textContent = 'ما هو التصنيف الوظيفي/الصوتي لهذه العلامة في نظام الكتابة؟';
+        currentCorrectAnswer = target.t;
+        currentExplanation = `${target.g} (${target.c}) تُصنف كـ: ${target.t}`;
+
+        options = [
+            'أحادي الصوت',
+            'ثنائي الصوت',
+            'ثلاثي الصوت',
+            'مخصص (Determinative)',
+            'علامة رمزية (Ideogram)'
+        ].filter(x => x !== currentCorrectAnswer).slice(0, 3);
+        options.push(currentCorrectAnswer);
     }
 
-    function filterQuestions() {
-      const input = document.getElementById('searchInput');
-      const query = (input ? input.value : '').trim().toLowerCase();
-      const activePanel = document.getElementById(`panel-${activeTab}`);
-      if (!activePanel) return;
+    // خلط الخيارات عشوائياً
+    options.sort(() => Math.random() - 0.5);
 
-      activePanel.querySelectorAll('article.q-card').forEach((card) => {
-        const hay = (card.getAttribute('data-search') || '').toLowerCase();
-        card.style.display = !query || hay.includes(query) ? '' : 'none';
-      });
+    options.forEach(optText => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-opt-btn';
+        btn.textContent = optText;
+        btn.onclick = () => checkQuizAnswer(btn, optText);
+        optsContainer.appendChild(btn);
+    });
+}
+
+function checkQuizAnswer(clickedBtn, chosenText) {
+    const allBtns = document.querySelectorAll('.quiz-opt-btn');
+    allBtns.forEach(b => b.disabled = true);
+
+    quizTotal++;
+    const feedbackEl = document.getElementById('quiz-feedback');
+
+    if (chosenText === currentCorrectAnswer) {
+        quizScore++;
+        quizStreak++;
+        clickedBtn.classList.add('correct');
+        feedbackEl.style.color = '#34d399';
+        feedbackEl.textContent = `✅ أحسنت! إجابة صحيحة — ${currentExplanation}`;
+    } else {
+        quizStreak = 0;
+        clickedBtn.classList.add('wrong');
+        allBtns.forEach(b => {
+            if (b.textContent === currentCorrectAnswer) b.classList.add('correct');
+        });
+        feedbackEl.style.color = '#f87171';
+        feedbackEl.textContent = `❌ إجابة غير دقيقة — الصواب: ${currentExplanation}`;
     }
 
-    function resetExam() {
-      mcqSelections = {};
-      tfSelections = {};
-      isGraded = false;
-      allExplanationsVisible = false;
-      elapsedSeconds = 0;
+    document.getElementById('quiz-score').textContent = quizScore;
+    document.getElementById('quiz-total').textContent = quizTotal;
+    document.getElementById('quiz-streak').textContent = `${quizStreak} 🔥`;
+}
 
-      const scoreBadge = document.getElementById('scoreBadge');
-      const resultBanner = document.getElementById('resultBanner');
-      const searchInput = document.getElementById('searchInput');
-
-      if (scoreBadge) scoreBadge.classList.add('hidden');
-      if (resultBanner) resultBanner.classList.add('hidden');
-      if (searchInput) searchInput.value = '';
-
-      updateAnsweredBadge();
-      renderMcqPanel();
-      renderTfPanel();
-      renderEssayPanel();
-      showToast('تمت إعادة ضبط الامتحان بنجاح.');
-    }
-
-    function escapeAttr(str) {
-      return String(str).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-
-    // تهيئة الصفحة عند التحميل
-    renderMcqPanel();
-    renderTfPanel();
-    renderEssayPanel();
-    updateAnsweredBadge();
-  </script>
+// ----------------------------------------------------------------------------
+// 9. التهيئة عند تحميل الصفحة
+// ----------------------------------------------------------------------------
+window.onload = () => {
+    renderGardinerCategories();
+    renderGardinerGrid();
+    renderDictionaryList();
+    populatePinSelector();
+    loadSampleStela();
+    generateQuizQuestion();
+};
+</script>
 </body>
 </html>
 ```
