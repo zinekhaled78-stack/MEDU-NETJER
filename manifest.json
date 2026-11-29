@@ -4,9 +4,9 @@
   "display": "standalone",
   "name": "المترجم / المحلل / المرجع الهيروغليفي",
   "orientation": "any",
-  "scope": "/MEDU-NETGER/",
+  "scope": "/MEDU-NETJER/",
   "short_name": "ترجمة النصوص الهيروغليفية",
-  "start_url": "/MEDU-NETGER/index.html",
+  "start_url": "/MEDU-NETJER/index.html",
   "theme_color": "#ffffff",
   "description": "مرجع ومحلل هيروغليفي أكاديمي يضم لوحة جاردنر وقاموسا ومعمل صور للنقوش.",
   "lang": "ar"
